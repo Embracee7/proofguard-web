@@ -75,7 +75,11 @@
   { "id": "rolex", "name": "Rolex", "kind": "retail", "countries": [ "*" ], "labels": [ "rolex" ], "keywords": {}, "domains": [ "rolex.com" ]},
   { "id": "rayban", "name": "Ray-Ban", "kind": "retail", "countries": [ "*" ], "labels": [ "rayban", "ray-ban" ], "keywords": {}, "domains": [ "ray-ban.com" ]},
   { "id": "dyson", "name": "Dyson", "kind": "retail", "countries": [ "*" ], "labels": [ "dyson" ], "keywords": {}, "domains": [ "dyson.com", "dyson.fr", "dyson.co.uk" ]},
-  { "id": "ugg", "name": "UGG", "kind": "retail", "countries": [ "*" ], "labels": [ "ugg", "uggs" ], "keywords": {}, "domains": [ "ugg.com" ]}
+  { "id": "ugg", "name": "UGG", "kind": "retail", "countries": [ "*" ], "labels": [ "ugg", "uggs" ], "keywords": {}, "domains": [ "ugg.com" ]},
+  { "id": "ledger", "name": "Ledger", "kind": "platform", "countries": [ "*" ], "labels": [ "ledger" ], "keywords": { "fr": [ "ledger" ], "en": [ "ledger" ] }, "domains": [ "ledger.com" ]},
+  { "id": "metamask", "name": "MetaMask", "kind": "platform", "countries": [ "*" ], "labels": [ "metamask" ], "keywords": { "fr": [ "metamask" ], "en": [ "metamask" ] }, "domains": [ "metamask.io" ]},
+  { "id": "coinbase", "name": "Coinbase", "kind": "platform", "countries": [ "*" ], "labels": [ "coinbase" ], "keywords": { "fr": [ "coinbase" ], "en": [ "coinbase" ] }, "domains": [ "coinbase.com" ]},
+  { "id": "binance", "name": "Binance", "kind": "platform", "countries": [ "*" ], "labels": [ "binance" ], "keywords": { "fr": [ "binance" ], "en": [ "binance" ] }, "domains": [ "binance.com" ]}
  ],
  "officialSuffixes": [
   "gouv.fr",

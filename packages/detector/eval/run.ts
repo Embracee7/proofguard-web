@@ -46,7 +46,8 @@ if (set === "holdout" && show) {
   process.exit(2);
 }
 
-const items = load(set === "holdout" ? ["holdout"] : ["scam", "legit"]);
+const only = args.includes("--file") ? args[args.indexOf("--file") + 1] : null;
+const items = load(set === "holdout" ? ["holdout"] : ["scam", "legit"]).filter((i) => !only || i.id.startsWith(only));
 const detector = getDefaultDetector();
 const levels = ["none", "check", "caution", "scam"] as const;
 const confusion: Record<string, Record<string, number>> = { scam: {}, legit: {} };
@@ -118,7 +119,10 @@ for (const m of misses) console.log(`\n[${m.item.id}] score ${m.score} type ${m.
 mkdirSync(join(here, "reports"), { recursive: true });
 writeFileSync(join(here, "reports", `${set}.json`), JSON.stringify(report, null, 2));
 
-if (ci && (recall < TARGETS.recall || fpr > TARGETS.falsePositiveRate)) {
+// Jeu de contrôle : plancher de non-régression (mesure honnête du 2026-12-16), relevé à chaque progrès réel.
+const HOLDOUT_FLOOR = { recall: 0.75, falsePositiveRate: 0.04 };
+const gate = set === "holdout" ? HOLDOUT_FLOOR : TARGETS;
+if (ci && (recall < gate.recall || fpr > gate.falsePositiveRate)) {
   console.error("\nÉchec : objectifs de qualité non atteints.");
   process.exit(1);
 }

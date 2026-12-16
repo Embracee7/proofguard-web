@@ -29,7 +29,7 @@ interface CompiledRule {
   regexes: RegExp[];
 }
 
-const NEGATION = /(^|[^a-z])(ne|n'|jamais|never|not|don't|do not|dont|aucun|aucune|won't|will never)( |$)[^.!?]*$/;
+const NEGATION = /(^|[^a-z])(ne|n'|jamais|never|not|don't|do not|dont|aucun|aucune|won't|will never|pas|rien|no|nothing)( |$)[^.!?]*$/;
 
 const GENERIC: Record<Level, Record<Locale, string>> = {
   none: {

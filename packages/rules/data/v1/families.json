@@ -814,5 +814,56 @@
    "fr": "",
    "en": ""
   }
+ },
+ {
+  "id": "fake_loan",
+  "kind": "text",
+  "cap": 35,
+  "title": {
+   "fr": "Faux prêt",
+   "en": "Fake loan"
+  },
+  "explanation": {
+   "fr": "Un « prêteur » promet un prêt facile mais demande des frais avant de verser l'argent.",
+   "en": "A \"lender\" promises an easy loan but asks for fees before paying out."
+  },
+  "advice": {
+   "fr": "Un vrai prêt ne demande jamais de frais avant le versement. Vérifie l'organisme sur le registre officiel des intermédiaires (ORIAS) ou auprès de la Banque de France.",
+   "en": "A genuine loan never requires fees before you receive the money. Check the lender with your financial regulator."
+  }
+ },
+ {
+  "id": "recovery_scam",
+  "kind": "text",
+  "cap": 40,
+  "title": {
+   "fr": "Faux récupérateur de fonds",
+   "en": "Fake fund recovery"
+  },
+  "explanation": {
+   "fr": "On promet de récupérer l'argent que tu as perdu dans une arnaque, contre des frais : c'est une seconde arnaque.",
+   "en": "Someone promises to recover money you lost to a scam, for a fee: it's a second scam."
+  },
+  "advice": {
+   "fr": "Personne ne peut garantir de récupérer ton argent contre paiement. Adresse-toi à ta banque et dépose plainte.",
+   "en": "Nobody can guarantee to recover your money for a fee. Contact your bank and the police."
+  }
+ },
+ {
+  "id": "advance_fee",
+  "kind": "text",
+  "cap": 35,
+  "title": {
+   "fr": "Paiement d'avance suspect",
+   "en": "Suspicious advance payment"
+  },
+  "explanation": {
+   "fr": "On te demande de payer d'avance un bien ou une location que tu n'as jamais vu (logement, animal, billets).",
+   "en": "You're asked to pay upfront for something you've never seen (rental, pet, tickets)."
+  },
+  "advice": {
+   "fr": "Ne paie jamais d'avance par virement ou carte prépayée pour un bien que tu n'as pas vu. Passe par une plateforme avec paiement protégé.",
+   "en": "Never pay upfront by bank transfer or voucher for something you haven't seen. Use a platform with buyer protection."
+  }
  }
 ]

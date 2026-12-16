@@ -146,7 +146,9 @@ export class UrlAnalyzer {
     // Le texte se réclame d'une marque mais le lien va ailleurs.
     const claimed = mentionedBrands.find((b) => b !== brandFound);
     if (claimed && !brandFound) {
-      add("url_text_mismatch", 22, "url.text", { brand: claimed.name, official: claimed.domains[0]! });
+      // Sans autre indice (domaine propre, extension courante), c'est souvent un vrai partenaire : poids réduit.
+      const otherSigns = hits.some((h) => h.weight > 0 && h.family !== "url_present");
+      add("url_text_mismatch", otherSigns ? 22 : 8, "url.text", { brand: claimed.name, official: claimed.domains[0]! });
     } else if (claimed && brandFound && claimed !== brandFound) {
       add("url_text_mismatch", 22, "url.text", { brand: claimed.name, official: claimed.domains[0]! });
     }

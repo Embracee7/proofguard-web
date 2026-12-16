@@ -1,65 +1,290 @@
 [
-  {"id":"colis","any":["delivery"],"boost":["small_fee","small_amount","@url-suspicious","threat"],
-   "headline":{"fr":"Ce message parle d'un colis[ et te demande de payer {amount}][ via un lien qui imite {brand}] : c'est la forme classique de l'arnaque au faux colis.",
-               "en":"This message is about a parcel[ and asks you to pay {amount}][ through a link pretending to be {brand}]: the classic fake-delivery scam."}},
-  {"id":"faux-livreur-code","all":["delivery","credential_request"],
-   "headline":{"fr":"Un « livreur » te demande un code : ce code sert en réalité à valider un paiement ou à voler ton compte.",
-               "en":"A \"driver\" is asking for a code: that code is really used to approve a payment or take over your account."}},
-  {"id":"compte-bloque","any":["threat"],"boost":["@url-suspicious","credential_request","urgency"],
-   "headline":{"fr":"Ce message menace de bloquer ton compte[ {brand}] pour te pousser à donner tes identifiants : c'est de l'hameçonnage.",
-               "en":"This message threatens to block your[ {brand}] account to make you hand over your login: it's phishing."}},
-  {"id":"faux-conseiller-bancaire","any":["bank_advisor"],"boost":["credential_request","secrecy","remote_access","urgency"],
-   "headline":{"fr":"On te parle d'opération suspecte et on te pousse à agir : c'est le scénario du faux conseiller bancaire. Ta banque ne te demandera jamais tes codes.",
-               "en":"You're told about a suspicious transaction and pushed to act: the fake bank adviser script. Your bank will never ask for your codes."}},
-  {"id":"arnaque-au-proche","any":["relative"],"boost":["money_request","untraceable_payment","urgency"],
-   "headline":{"fr":"Quelqu'un se présente comme un proche avec un nouveau numéro[ et demande {amount}] : c'est l'arnaque au « coucou maman ».",
-               "en":"Someone claims to be a relative with a new number[ and asks for {amount}]: the \"Hi Mum\" scam."}},
-  {"id":"organisme-officiel","any":["official_impersonation"],"boost":["small_fee","@url-suspicious","threat","prize_refund","legal_threat","phone_mobile_official"],"minBoost":1,
-   "headline":{"fr":"Ce message se fait passer pour[ {brand}| un organisme officiel][ et réclame {amount}] : les administrations ne demandent jamais de payer par un lien reçu par SMS.",
-               "en":"This message pretends to be[ {brand}| an official body][ and asks for {amount}]: government bodies never ask you to pay through a link in a text."}},
-  {"id":"faux-gain-remboursement","any":["prize_refund"],"boost":["@link","credential_request","small_fee"],
-   "headline":{"fr":"On te promet un gain ou un remboursement à réclamer : c'est un appât pour obtenir ta carte bancaire.",
-               "en":"You're promised a prize or refund to claim: it's bait to get your card details."}},
-  {"id":"faux-support-technique","any":["remote_access"],
-   "headline":{"fr":"On veut prendre le contrôle de ton appareil ou on prétend qu'il est infecté : c'est l'arnaque au faux support technique.",
-               "en":"Someone wants control of your device or says it's infected: the fake tech-support scam."}},
-  {"id":"sextorsion","any":["sextortion"],
-   "headline":{"fr":"C'est un faux chantage : l'escroc prétend avoir des images de toi mais n'a presque toujours rien. Ne paie pas.",
-               "en":"This is fake blackmail: the scammer claims to have images of you but almost always has nothing. Don't pay."}},
-  {"id":"faux-recrutement","any":["job_task"],
-   "headline":{"fr":"On te propose d'être payé pour des tâches faciles : c'est l'arnaque au faux emploi, qui finit par te demander de l'argent.",
-               "en":"You're offered pay for easy tasks: a fake job scam that ends with you paying money."}},
-  {"id":"arnaque-sentimentale","any":["romance"],
-   "headline":{"fr":"Une relation à distance qui mène à une demande d'argent : c'est le schéma de l'arnaque sentimentale.",
-               "en":"A long-distance relationship leading to a money request: the romance scam pattern."}},
-  {"id":"faux-site-vente","any":["fake_shop"],
-   "headline":{"fr":"Des réductions énormes et pressantes : c'est typique des faux sites de vente qui encaissent sans rien livrer.",
-               "en":"Huge, pushy discounts: typical of fake shops that take your money and ship nothing."}},
-  {"id":"faux-heritage","any":["inheritance"],
-   "headline":{"fr":"On t'annonce un héritage ou une grosse somme d'un inconnu : on te demandera bientôt des « frais » à avancer.",
-               "en":"You're told about an inheritance from a stranger: you'll soon be asked to pay \"fees\" upfront."}},
-  {"id":"faux-huissier","any":["bailiff"],"boost":["legal_threat","urgency","@link"],
-   "headline":{"fr":"Un « huissier » ou un « recouvrement » te menace pour une dette : vérifie-la auprès du créancier d'origine avant de payer quoi que ce soit.",
-               "en":"A \"bailiff\" or \"debt collector\" threatens you over a debt: check it with the original creditor before paying anything."}},
-  {"id":"arnaque-au-president","any":["ceo_fraud"],"boost":["secrecy","untraceable_payment","urgency"],
-   "headline":{"fr":"Un « dirigeant » demande une action urgente et discrète : c'est le schéma de l'arnaque au président.",
-               "en":"A \"boss\" asks for something urgent and discreet: the CEO fraud pattern."}},
-  {"id":"faux-rib","any":["rib_change"],
-   "headline":{"fr":"On t'annonce un changement de coordonnées bancaires : c'est l'arnaque au faux RIB. Confirme par téléphone avant tout paiement.",
-               "en":"You're told bank details have changed: payment-diversion fraud. Confirm by phone before paying."}},
-  {"id":"renovation-energetique","all":["energy_renovation"],"minFamilyWeight":15,
-   "headline":{"fr":"Des travaux d'énergie « gratuits » ou « financés par l'État » : c'est un argument classique des faux démarcheurs.",
-               "en":"\"Free\" or \"government-funded\" energy works: a classic pitch from rogue sellers."}},
-  {"id":"faux-placement-crypto","any":["investment"],
-   "headline":{"fr":"On te promet des gains rapides ou garantis : c'est le signe d'un faux placement.",
-               "en":"You're promised fast or guaranteed returns: the sign of a fake investment."}},
-  {"id":"mauvais-numero","any":["wrong_number"],
-   "headline":{"fr":"Un inconnu « se trompe de numéro » pour engager la conversation : ça débouche souvent sur un faux placement ou une arnaque sentimentale.",
-               "en":"A stranger \"texts the wrong number\" to start chatting: it often leads to a fake investment or romance scam."}},
-  {"id":"faux-acheteur-vendeur","any":["marketplace"],
-   "headline":{"fr":"Un « acheteur » t'envoie un lien pour recevoir ton argent : c'est un piège pour voler ta carte bancaire.",
-               "en":"A \"buyer\" sends a link so you can receive your money: it's a trap to steal your card details."}},
-  {"id":"faux-lien","any":["@url-suspicious"],
-   "headline":{"fr":"Le lien de ce message[ ({domain})] présente des signes de faux site.",
-               "en":"The link in this message[ ({domain})] shows signs of a fake website."}}
+ {
+  "id": "colis",
+  "any": [
+   "delivery"
+  ],
+  "boost": [
+   "small_fee",
+   "small_amount",
+   "@url-suspicious",
+   "threat"
+  ],
+  "headline": {
+   "fr": "Ce message parle d'un colis[ et te demande de payer {amount}][ via un lien qui imite {brand}] : c'est la forme classique de l'arnaque au faux colis.",
+   "en": "This message is about a parcel[ and asks you to pay {amount}][ through a link pretending to be {brand}]: the classic fake-delivery scam."
+  }
+ },
+ {
+  "id": "faux-livreur-code",
+  "all": [
+   "delivery",
+   "credential_request"
+  ],
+  "headline": {
+   "fr": "Un « livreur » te demande un code : ce code sert en réalité à valider un paiement ou à voler ton compte.",
+   "en": "A \"driver\" is asking for a code: that code is really used to approve a payment or take over your account."
+  }
+ },
+ {
+  "id": "compte-bloque",
+  "any": [
+   "threat"
+  ],
+  "boost": [
+   "@url-suspicious",
+   "credential_request",
+   "urgency"
+  ],
+  "headline": {
+   "fr": "Ce message menace de bloquer ton compte[ {brand}] pour te pousser à donner tes identifiants : c'est de l'hameçonnage.",
+   "en": "This message threatens to block your[ {brand}] account to make you hand over your login: it's phishing."
+  }
+ },
+ {
+  "id": "faux-conseiller-bancaire",
+  "any": [
+   "bank_advisor"
+  ],
+  "boost": [
+   "credential_request",
+   "secrecy",
+   "remote_access",
+   "urgency"
+  ],
+  "headline": {
+   "fr": "On te parle d'opération suspecte et on te pousse à agir : c'est le scénario du faux conseiller bancaire. Ta banque ne te demandera jamais tes codes.",
+   "en": "You're told about a suspicious transaction and pushed to act: the fake bank adviser script. Your bank will never ask for your codes."
+  }
+ },
+ {
+  "id": "arnaque-au-proche",
+  "any": [
+   "relative"
+  ],
+  "boost": [
+   "money_request",
+   "untraceable_payment",
+   "urgency"
+  ],
+  "headline": {
+   "fr": "Quelqu'un se présente comme un proche avec un nouveau numéro[ et demande {amount}] : c'est l'arnaque au « coucou maman ».",
+   "en": "Someone claims to be a relative with a new number[ and asks for {amount}]: the \"Hi Mum\" scam."
+  }
+ },
+ {
+  "id": "organisme-officiel",
+  "any": [
+   "official_impersonation"
+  ],
+  "boost": [
+   "small_fee",
+   "@url-suspicious",
+   "threat",
+   "prize_refund",
+   "legal_threat",
+   "phone_mobile_official"
+  ],
+  "minBoost": 1,
+  "headline": {
+   "fr": "Ce message se fait passer pour[ {brand}| un organisme officiel][ et réclame {amount}] : les administrations ne demandent jamais de payer par un lien reçu par SMS.",
+   "en": "This message pretends to be[ {brand}| an official body][ and asks for {amount}]: government bodies never ask you to pay through a link in a text."
+  }
+ },
+ {
+  "id": "faux-gain-remboursement",
+  "any": [
+   "prize_refund"
+  ],
+  "boost": [
+   "@link",
+   "credential_request",
+   "small_fee"
+  ],
+  "headline": {
+   "fr": "On te promet un gain ou un remboursement à réclamer : c'est un appât pour obtenir ta carte bancaire.",
+   "en": "You're promised a prize or refund to claim: it's bait to get your card details."
+  }
+ },
+ {
+  "id": "faux-support-technique",
+  "any": [
+   "remote_access"
+  ],
+  "headline": {
+   "fr": "On veut prendre le contrôle de ton appareil ou on prétend qu'il est infecté : c'est l'arnaque au faux support technique.",
+   "en": "Someone wants control of your device or says it's infected: the fake tech-support scam."
+  }
+ },
+ {
+  "id": "sextorsion",
+  "any": [
+   "sextortion"
+  ],
+  "headline": {
+   "fr": "C'est un faux chantage : l'escroc prétend avoir des images de toi mais n'a presque toujours rien. Ne paie pas.",
+   "en": "This is fake blackmail: the scammer claims to have images of you but almost always has nothing. Don't pay."
+  }
+ },
+ {
+  "id": "faux-recrutement",
+  "any": [
+   "job_task"
+  ],
+  "headline": {
+   "fr": "On te propose d'être payé pour des tâches faciles : c'est l'arnaque au faux emploi, qui finit par te demander de l'argent.",
+   "en": "You're offered pay for easy tasks: a fake job scam that ends with you paying money."
+  }
+ },
+ {
+  "id": "arnaque-sentimentale",
+  "any": [
+   "romance"
+  ],
+  "headline": {
+   "fr": "Une relation à distance qui mène à une demande d'argent : c'est le schéma de l'arnaque sentimentale.",
+   "en": "A long-distance relationship leading to a money request: the romance scam pattern."
+  }
+ },
+ {
+  "id": "faux-site-vente",
+  "any": [
+   "fake_shop"
+  ],
+  "headline": {
+   "fr": "Des réductions énormes et pressantes : c'est typique des faux sites de vente qui encaissent sans rien livrer.",
+   "en": "Huge, pushy discounts: typical of fake shops that take your money and ship nothing."
+  }
+ },
+ {
+  "id": "faux-heritage",
+  "any": [
+   "inheritance"
+  ],
+  "headline": {
+   "fr": "On t'annonce un héritage ou une grosse somme d'un inconnu : on te demandera bientôt des « frais » à avancer.",
+   "en": "You're told about an inheritance from a stranger: you'll soon be asked to pay \"fees\" upfront."
+  }
+ },
+ {
+  "id": "faux-huissier",
+  "any": [
+   "bailiff"
+  ],
+  "boost": [
+   "legal_threat",
+   "urgency",
+   "@link"
+  ],
+  "headline": {
+   "fr": "Un « huissier » ou un « recouvrement » te menace pour une dette : vérifie-la auprès du créancier d'origine avant de payer quoi que ce soit.",
+   "en": "A \"bailiff\" or \"debt collector\" threatens you over a debt: check it with the original creditor before paying anything."
+  }
+ },
+ {
+  "id": "arnaque-au-president",
+  "any": [
+   "ceo_fraud"
+  ],
+  "boost": [
+   "secrecy",
+   "untraceable_payment",
+   "urgency"
+  ],
+  "headline": {
+   "fr": "Un « dirigeant » demande une action urgente et discrète : c'est le schéma de l'arnaque au président.",
+   "en": "A \"boss\" asks for something urgent and discreet: the CEO fraud pattern."
+  }
+ },
+ {
+  "id": "faux-rib",
+  "any": [
+   "rib_change"
+  ],
+  "headline": {
+   "fr": "On t'annonce un changement de coordonnées bancaires : c'est l'arnaque au faux RIB. Confirme par téléphone avant tout paiement.",
+   "en": "You're told bank details have changed: payment-diversion fraud. Confirm by phone before paying."
+  }
+ },
+ {
+  "id": "renovation-energetique",
+  "all": [
+   "energy_renovation"
+  ],
+  "minFamilyWeight": 15,
+  "headline": {
+   "fr": "Des travaux d'énergie « gratuits » ou « financés par l'État » : c'est un argument classique des faux démarcheurs.",
+   "en": "\"Free\" or \"government-funded\" energy works: a classic pitch from rogue sellers."
+  }
+ },
+ {
+  "id": "faux-placement-crypto",
+  "any": [
+   "investment"
+  ],
+  "headline": {
+   "fr": "On te promet des gains rapides ou garantis : c'est le signe d'un faux placement.",
+   "en": "You're promised fast or guaranteed returns: the sign of a fake investment."
+  }
+ },
+ {
+  "id": "mauvais-numero",
+  "any": [
+   "wrong_number"
+  ],
+  "headline": {
+   "fr": "Un inconnu « se trompe de numéro » pour engager la conversation : ça débouche souvent sur un faux placement ou une arnaque sentimentale.",
+   "en": "A stranger \"texts the wrong number\" to start chatting: it often leads to a fake investment or romance scam."
+  }
+ },
+ {
+  "id": "faux-acheteur-vendeur",
+  "any": [
+   "marketplace"
+  ],
+  "headline": {
+   "fr": "Un « acheteur » t'envoie un lien pour recevoir ton argent : c'est un piège pour voler ta carte bancaire.",
+   "en": "A \"buyer\" sends a link so you can receive your money: it's a trap to steal your card details."
+  }
+ },
+ {
+  "id": "faux-pret",
+  "any": [
+   "fake_loan"
+  ],
+  "headline": {
+   "fr": "Un prêt facile contre des frais à payer d'avance : c'est l'arnaque au faux prêt. Tu ne recevras jamais l'argent.",
+   "en": "An easy loan in exchange for upfront fees: the fake loan scam. You'll never receive the money."
+  }
+ },
+ {
+  "id": "faux-recouvrement-fonds",
+  "any": [
+   "recovery_scam"
+  ],
+  "headline": {
+   "fr": "On te promet de récupérer l'argent perdu dans une arnaque, contre des frais : c'est une seconde arnaque.",
+   "en": "You're promised the money you lost to a scam back, for a fee: it's a second scam."
+  }
+ },
+ {
+  "id": "faux-paiement-avance",
+  "any": [
+   "advance_fee"
+  ],
+  "headline": {
+   "fr": "On te demande de payer d'avance un bien ou une location que tu n'as pas vu : c'est un schéma d'arnaque très fréquent.",
+   "en": "You're asked to pay upfront for something you haven't seen: a very common scam pattern."
+  }
+ },
+ {
+  "id": "faux-lien",
+  "any": [
+   "@url-suspicious"
+  ],
+  "headline": {
+   "fr": "Le lien de ce message[ ({domain})] présente des signes de faux site.",
+   "en": "The link in this message[ ({domain})] shows signs of a fake website."
+  }
+ }
 ]

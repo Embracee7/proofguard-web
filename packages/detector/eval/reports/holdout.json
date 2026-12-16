@@ -1,22 +1,22 @@
 {
   "set": "holdout",
-  "date": "2026-12-16T10:40:32.032Z",
+  "date": "2026-12-16T10:55:53.630Z",
   "rulesVersion": "1.0.0",
   "counts": {
     "scam": 80,
     "legit": 80
   },
   "threshold": 35,
-  "recall": 0.7375,
-  "precision": 0.9833333333333333,
+  "recall": 0.7625,
+  "precision": 0.9838709677419355,
   "falsePositiveRate": 0.0125,
-  "scamTypeAccuracy": 0.725,
-  "maxAnalysisMs": 57.96,
+  "scamTypeAccuracy": 0.7375,
+  "maxAnalysisMs": 61.03,
   "confusion": {
     "scam": {
-      "scam": 34,
+      "scam": 36,
       "caution": 25,
-      "check": 15,
+      "check": 13,
       "none": 6
     },
     "legit": {
@@ -158,8 +158,8 @@
     },
     "scam:fr:arnaque-au-proche": {
       "n": 3,
-      "hit": 2,
-      "rate": 0.667
+      "hit": 3,
+      "rate": 1
     },
     "scam:fr:arnaque-sentimentale": {
       "n": 2,
@@ -183,8 +183,8 @@
     },
     "scam:fr:faux-conseiller-bancaire": {
       "n": 3,
-      "hit": 2,
-      "rate": 0.667
+      "hit": 3,
+      "rate": 1
     },
     "scam:fr:faux-gain-remboursement": {
       "n": 2,
