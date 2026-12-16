@@ -7,7 +7,7 @@ import type { LegalSection } from "@/components/LegalPage";
  */
 export const PRIVACY: Record<Locale, LegalSection[]> = {
   fr: [
-    { title: "Responsable du traitement", body: ["[À COMPLÉTER : nom ou raison sociale, adresse, contact]"] },
+    { title: "Responsable du traitement", body: ["L'éditeur du site, particulier agissant à titre non professionnel (voir les mentions légales). Contact : proofguard@proton.me"] },
     {
       title: "Ce que nous ne collectons pas",
       body: [
@@ -33,10 +33,10 @@ export const PRIVACY: Record<Locale, LegalSection[]> = {
         "Certaines fonctions à venir (signaler un site, vérifier qu'un lien figure sur une liste noire, analyse approfondie volontaire) impliqueront des échanges avec notre serveur. Elles seront décrites ici avant leur mise en service et resteront facultatives.",
       ],
     },
-    { title: "Tes droits", body: ["[À COMPLÉTER : droits RGPD, contact, droit de réclamation auprès de la CNIL]"] },
+    { title: "Tes droits", body: ["Tu disposes d'un droit d'accès, de rectification, d'effacement et d'opposition sur les données qui te concernent. Pour l'exercer, écris à proofguard@proton.me.", "Tu peux aussi adresser une réclamation à la CNIL (cnil.fr)."] },
   ],
   en: [
-    { title: "Data controller", body: ["[TO COMPLETE: name or company, address, contact]"] },
+    { title: "Data controller", body: ["The site's publisher, a private individual acting in a non-professional capacity (see the legal notice). Contact: proofguard@proton.me"] },
     {
       title: "What we don't collect",
       body: [
@@ -62,20 +62,20 @@ export const PRIVACY: Record<Locale, LegalSection[]> = {
         "Some upcoming features (reporting a site, checking a link against a blocklist, optional in-depth analysis) will involve exchanges with our server. They will be described here before going live and will remain optional.",
       ],
     },
-    { title: "Your rights", body: ["[TO COMPLETE: GDPR rights, contact, right to complain to the CNIL]"] },
+    { title: "Your rights", body: ["You have the right to access, correct, erase and object to the processing of data about you. To exercise these rights, write to proofguard@proton.me.", "You can also lodge a complaint with the CNIL, the French data protection authority (cnil.fr)."] },
   ],
 };
 
 export const LEGAL_NOTICE: Record<Locale, LegalSection[]> = {
   fr: [
-    { title: "Éditeur du site", body: ["[À COMPLÉTER : nom ou raison sociale, statut, adresse, e-mail, numéro d'immatriculation le cas échéant]", "Directeur de la publication : [À COMPLÉTER]"] },
-    { title: "Hébergeur", body: ["Vercel Inc., société de droit américain. Site : vercel.com. Adresse : [À VÉRIFIER : adresse à jour sur vercel.com/legal]. Téléphone : [À VÉRIFIER]. Les fonctions serveur du site sont exécutées dans la région de Paris (France) ; les fichiers statiques sont distribués par le réseau mondial de Vercel."] },
-    { title: "Propriété intellectuelle", body: ["Le code du moteur de détection est publié sous licence Apache-2.0. Les règles de détection et les contenus éditoriaux sont publiés sous licence CC BY-SA 4.0. [À COMPLÉTER : confirmer les licences]"] },
+    { title: "Éditeur du site", body: ["Ce site est édité par un particulier, à titre non professionnel. Conformément à l'article 1-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, l'éditeur a choisi de rester anonyme : ses éléments d'identification ont été communiqués à l'hébergeur mentionné ci-dessous.", "Contact : proofguard@proton.me"] },
+    { title: "Hébergeur", body: ["Vercel Inc., société de droit américain. Site : vercel.com. Adresse : 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Les fonctions serveur du site sont exécutées dans la région de Paris (France) ; les fichiers statiques sont distribués par le réseau mondial de Vercel."] },
+    { title: "Propriété intellectuelle", body: ["Le code du moteur de détection est publié sous licence Apache-2.0. Les règles de détection et les contenus éditoriaux sont publiés sous licence CC BY-SA 4.0."] },
   ],
   en: [
-    { title: "Publisher", body: ["[TO COMPLETE: name or company, status, address, email, registration number if applicable]", "Publication director: [TO COMPLETE]"] },
-    { title: "Host", body: ["Vercel Inc., a US company. Website: vercel.com. Address: [TO VERIFY: current address on vercel.com/legal]. Phone: [TO VERIFY]. The site's server functions run in the Paris (France) region; static files are served through Vercel's global network."] },
-    { title: "Intellectual property", body: ["The detection engine code is published under the Apache-2.0 licence. Detection rules and editorial content are published under CC BY-SA 4.0. [TO COMPLETE: confirm licences]"] },
+    { title: "Publisher", body: ["This site is published by a private individual in a non-professional capacity. As permitted by article 1-1 of French law no. 2004-575 of 21 June 2004 on confidence in the digital economy, the publisher has chosen to remain anonymous: their identification details have been provided to the host named below.", "Contact: proofguard@proton.me"] },
+    { title: "Host", body: ["Vercel Inc., a US company. Website: vercel.com. Address: 440 N Barranca Avenue #4133, Covina, CA 91723, United States. The site's server functions run in the Paris (France) region; static files are served through Vercel's global network."] },
+    { title: "Intellectual property", body: ["The detection engine code is published under the Apache-2.0 licence. Detection rules and editorial content are published under CC BY-SA 4.0."] },
   ],
 };
 

@@ -209,7 +209,7 @@
   "about": {
     "title": "À propos de ProofGuard",
     "body": "ProofGuard est un outil gratuit, sans publicité et d'intérêt général, qui aide chacun à repérer une arnaque et à réagir. L'analyse se fait sur ton appareil. Le moteur de détection est open source.",
-    "who": "Qui sommes-nous : [À COMPLÉTER]",
+    "who": "Qui sommes-nous : ProofGuard est édité par un particulier, à titre non professionnel. Contact : proofguard@proton.me",
     "method": "Comment on mesure la qualité",
     "methodBody": "Le moteur est évalué sur un corpus de messages fictifs (arnaques et messages légitimes) et sur un jeu de contrôle séparé, jamais utilisé pour régler les règles. Les résultats sont publiés avec chaque version des règles."
   },

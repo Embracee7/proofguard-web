@@ -210,7 +210,7 @@
   "about": {
     "title": "About ProofGuard",
     "body": "ProofGuard is a free, ad-free public-interest tool that helps everyone spot scams and react. The analysis runs on your device. The detection engine is open source.",
-    "who": "Who we are: [TO COMPLETE]",
+    "who": "Who we are: ProofGuard is published by a private individual, in a non-professional capacity. Contact: proofguard@proton.me",
     "method": "How we measure quality",
     "methodBody": "The engine is evaluated on a corpus of fictional messages (scams and genuine messages) and on a separate control set that is never used to tune the rules. Results are published with each rules version."
   },

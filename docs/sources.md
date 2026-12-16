@@ -19,10 +19,12 @@ Remarque : la page de l'Arcep indique que le démarchage téléphonique est inte
 |---|---|
 | Région `cdg1` = Paris (eu-west-3) ; une seule région sur le plan Hobby | vercel.com/docs/regions, vercel.com/docs/functions/configuring-functions/region |
 | Plan Hobby : usage personnel ou non commercial uniquement | vercel.com/legal/terms |
+| Adresse de Vercel Inc. : 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis | vercel.com/legal/privacy-notice (page actuelle) |
+| Éditeur non professionnel anonyme : seuls le nom et l'adresse de l'hébergeur sont à publier, à condition de lui avoir communiqué son identité | Légifrance, LCEN article 1-1 (issu de la loi n° 2024-449 du 21 mai 2024) |
 
 ## Non vérifié (marqué dans le code)
 
-- Adresse et téléphone de Vercel Inc. pour les mentions légales `[À VÉRIFIER]` : seuls d'anciens documents de Vercel (politique de confidentialité 2021) donnent une adresse à Covina (Californie).
+
 
 - Plage surtaxée +33 89 : détail des tarifs `[À VÉRIFIER]`.
 - Domaines officiels des marques (`brands.json`, `verifiedAt: "[À VÉRIFIER]"`) : à confirmer un par un avant la mise en ligne.
