@@ -1,0 +1,14 @@
+{
+  "name": "@proofguard/rules",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "CC-BY-SA-4.0",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "build": "tsx scripts/build.ts", "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": { "@proofguard/shared": "workspace:*", "zod": "^4.1.0" },
+  "devDependencies": { "typescript": "^5.9.0", "@types/node": "^24.0.0", "tsx": "^4.20.0", "vitest": "^4.0.0" }
+}

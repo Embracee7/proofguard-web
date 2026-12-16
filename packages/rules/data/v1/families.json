@@ -1,0 +1,818 @@
+[
+ {
+  "id": "urgency",
+  "kind": "text",
+  "cap": 15,
+  "title": {
+   "fr": "Urgence artificielle",
+   "en": "Artificial urgency"
+  },
+  "explanation": {
+   "fr": "Le message te presse d'agir vite, pour t'empêcher de réfléchir.",
+   "en": "The message pushes you to act fast so you don't stop to think."
+  },
+  "advice": {
+   "fr": "Prends ton temps : un vrai organisme ne t'impose jamais d'agir dans l'heure.",
+   "en": "Take your time: a genuine organisation never forces you to act within the hour."
+  }
+ },
+ {
+  "id": "threat",
+  "kind": "text",
+  "cap": 20,
+  "title": {
+   "fr": "Menace de blocage",
+   "en": "Threat of suspension"
+  },
+  "explanation": {
+   "fr": "On te menace de bloquer ou de suspendre un compte, une carte ou un service.",
+   "en": "It threatens to block or suspend an account, card or service."
+  },
+  "advice": {
+   "fr": "Vérifie l'état de ton compte en passant par l'appli ou le site officiel que tu utilises d'habitude.",
+   "en": "Check your account through the app or website you normally use, never through the message."
+  }
+ },
+ {
+  "id": "small_fee",
+  "kind": "text",
+  "cap": 20,
+  "title": {
+   "fr": "Petits frais à payer",
+   "en": "Small fee to pay"
+  },
+  "explanation": {
+   "fr": "On te demande de payer une petite somme : c'est l'appât pour récupérer ta carte bancaire.",
+   "en": "You are asked to pay a small amount: it's bait to get your card details."
+  },
+  "advice": {
+   "fr": "Ne paie jamais de frais via un lien reçu par SMS ou par mail.",
+   "en": "Never pay a fee through a link received by text or email."
+  }
+ },
+ {
+  "id": "delivery",
+  "kind": "text",
+  "cap": 8,
+  "title": {
+   "fr": "Thème livraison",
+   "en": "Delivery theme"
+  },
+  "explanation": {
+   "fr": "Le message parle d'un colis ou d'une livraison, un prétexte très utilisé.",
+   "en": "The message is about a parcel or delivery, a very common pretext."
+  },
+  "advice": {
+   "fr": "Suis ton colis uniquement depuis le site du vendeur ou du transporteur.",
+   "en": "Track parcels only from the seller's or carrier's own website."
+  }
+ },
+ {
+  "id": "credential_request",
+  "kind": "text",
+  "cap": 35,
+  "title": {
+   "fr": "Demande d'informations secrètes",
+   "en": "Request for secret information"
+  },
+  "explanation": {
+   "fr": "On te demande un code, un mot de passe, tes numéros de carte ou une pièce d'identité.",
+   "en": "You are asked for a code, password, card details or ID document."
+  },
+  "advice": {
+   "fr": "Ne donne jamais un code reçu par SMS, ni tes numéros de carte : personne n'a à te les demander.",
+   "en": "Never share a code you received by text, or your card details: nobody needs to ask for them."
+  }
+ },
+ {
+  "id": "bank_advisor",
+  "kind": "text",
+  "cap": 35,
+  "title": {
+   "fr": "Faux conseiller bancaire",
+   "en": "Fake bank adviser"
+  },
+  "explanation": {
+   "fr": "On parle d'opération suspecte ou de compte à sécuriser : c'est le scénario du faux conseiller.",
+   "en": "It mentions a suspicious transaction or an account to secure: the fake bank adviser script."
+  },
+  "advice": {
+   "fr": "Raccroche et appelle toi-même le numéro au dos de ta carte. Ta banque ne t'enverra jamais un coursier chercher ta carte.",
+   "en": "Hang up and call the number on the back of your card yourself. Your bank will never send a courier to collect your card."
+  }
+ },
+ {
+  "id": "relative",
+  "kind": "text",
+  "cap": 30,
+  "title": {
+   "fr": "Proche avec un nouveau numéro",
+   "en": "Relative with a new number"
+  },
+  "explanation": {
+   "fr": "Quelqu'un se fait passer pour un proche qui aurait changé de numéro.",
+   "en": "Someone pretends to be a relative who has a new number."
+  },
+  "advice": {
+   "fr": "Appelle ton proche sur son ancien numéro ou pose-lui une question que seul lui connaît.",
+   "en": "Call your relative on their old number, or ask something only they would know."
+  }
+ },
+ {
+  "id": "relative_hint",
+  "kind": "text",
+  "cap": 8,
+  "title": {
+   "fr": "Proche avec un nouveau numéro",
+   "en": "Relative with a new number"
+  },
+  "explanation": {
+   "fr": "Quelqu'un se fait passer pour un proche qui aurait changé de numéro.",
+   "en": "Someone pretends to be a relative who has a new number."
+  },
+  "advice": {
+   "fr": "Appelle ton proche sur son ancien numéro ou pose-lui une question que seul lui connaît.",
+   "en": "Call your relative on their old number, or ask something only they would know."
+  }
+ },
+ {
+  "id": "money_request",
+  "kind": "text",
+  "cap": 15,
+  "title": {
+   "fr": "Demande d'argent",
+   "en": "Request for money"
+  },
+  "explanation": {
+   "fr": "Le message te demande d'envoyer ou de virer de l'argent.",
+   "en": "The message asks you to send or transfer money."
+  },
+  "advice": {
+   "fr": "Avant tout virement, vérifie l'identité de la personne par un autre moyen.",
+   "en": "Before any transfer, check who you're dealing with through another channel."
+  }
+ },
+ {
+  "id": "untraceable_payment",
+  "kind": "text",
+  "cap": 30,
+  "title": {
+   "fr": "Paiement intraçable",
+   "en": "Untraceable payment"
+  },
+  "explanation": {
+   "fr": "On te demande de payer par carte cadeau, recharge prépayée, crypto ou mandat : impossible à récupérer.",
+   "en": "You're asked to pay with gift cards, prepaid vouchers, crypto or money transfer: impossible to get back."
+  },
+  "advice": {
+   "fr": "Aucun organisme sérieux ne se fait payer en cartes cadeaux ou en recharges.",
+   "en": "No genuine organisation takes payment in gift cards or vouchers."
+  }
+ },
+ {
+  "id": "prize_refund",
+  "kind": "text",
+  "cap": 25,
+  "title": {
+   "fr": "Faux gain ou remboursement",
+   "en": "Fake prize or refund"
+  },
+  "explanation": {
+   "fr": "On te promet un gain ou un remboursement à réclamer.",
+   "en": "It promises a prize or refund for you to claim."
+  },
+  "advice": {
+   "fr": "Un vrai remboursement arrive sans que tu aies à donner ta carte bancaire.",
+   "en": "A genuine refund never requires your card details."
+  }
+ },
+ {
+  "id": "official_impersonation",
+  "kind": "text",
+  "cap": 12,
+  "title": {
+   "fr": "Organisme officiel cité",
+   "en": "Official body mentioned"
+  },
+  "explanation": {
+   "fr": "Le message se réclame d'une administration ou d'un service public, souvent imité.",
+   "en": "The message claims to come from a government body, which scammers often imitate."
+  },
+  "advice": {
+   "fr": "Connecte-toi toi-même au site officiel (adresse en .gouv.fr ou ameli.fr) plutôt que de suivre le message.",
+   "en": "Log in to the official website yourself instead of following the message."
+  }
+ },
+ {
+  "id": "legal_threat",
+  "kind": "text",
+  "cap": 20,
+  "title": {
+   "fr": "Menace juridique",
+   "en": "Legal threat"
+  },
+  "explanation": {
+   "fr": "On te menace de poursuites, d'amende majorée ou d'huissier pour te faire peur.",
+   "en": "It threatens legal action, penalties or bailiffs to scare you."
+  },
+  "advice": {
+   "fr": "Une vraie procédure arrive par courrier officiel, pas par un SMS avec un lien.",
+   "en": "Real legal proceedings arrive by official letter, not a text with a link."
+  }
+ },
+ {
+  "id": "impersonal_greeting",
+  "kind": "text",
+  "cap": 6,
+  "title": {
+   "fr": "Formule impersonnelle",
+   "en": "Impersonal greeting"
+  },
+  "explanation": {
+   "fr": "Le message ne t'appelle pas par ton nom : il a pu être envoyé à des milliers de personnes.",
+   "en": "It doesn't use your name: it may have been sent to thousands of people."
+  },
+  "advice": {
+   "fr": "Méfie-toi des messages qui ne savent pas qui tu es.",
+   "en": "Be wary of messages that don't know who you are."
+  }
+ },
+ {
+  "id": "call_to_action",
+  "kind": "text",
+  "cap": 10,
+  "title": {
+   "fr": "Incitation à cliquer ou rappeler",
+   "en": "Pushes you to click or call"
+  },
+  "explanation": {
+   "fr": "Le message veut que tu cliques sur un lien ou que tu rappelles un numéro.",
+   "en": "The message wants you to click a link or call a number."
+  },
+  "advice": {
+   "fr": "Ne clique pas : tape toi-même l'adresse du site officiel.",
+   "en": "Don't click: type the official address yourself."
+  }
+ },
+ {
+  "id": "marketplace",
+  "kind": "text",
+  "cap": 35,
+  "title": {
+   "fr": "Faux acheteur ou vendeur",
+   "en": "Fake buyer or seller"
+  },
+  "explanation": {
+   "fr": "Un « acheteur » t'envoie un lien pour « recevoir ton argent » : c'est un piège à carte bancaire.",
+   "en": "A \"buyer\" sends a link to \"receive your money\": it's a card-details trap."
+  },
+  "advice": {
+   "fr": "Reste dans la messagerie de la plateforme et n'ouvre aucun lien de paiement externe.",
+   "en": "Stay inside the platform's messaging and never open an external payment link."
+  }
+ },
+ {
+  "id": "investment",
+  "kind": "text",
+  "cap": 35,
+  "title": {
+   "fr": "Placement trop beau",
+   "en": "Too-good investment"
+  },
+  "explanation": {
+   "fr": "On te promet des gains rapides ou garantis : aucun placement réel ne fait ça.",
+   "en": "It promises fast or guaranteed returns: no real investment does that."
+  },
+  "advice": {
+   "fr": "Vérifie l'intermédiaire sur les listes noires de l'AMF avant d'investir le moindre euro.",
+   "en": "Check the firm with your financial regulator before investing anything."
+  }
+ },
+ {
+  "id": "wrong_number",
+  "kind": "text",
+  "cap": 15,
+  "title": {
+   "fr": "Faux « mauvais numéro »",
+   "en": "Fake \"wrong number\""
+  },
+  "explanation": {
+   "fr": "Un inconnu « se trompe de numéro » pour lancer la conversation.",
+   "en": "A stranger \"texts the wrong number\" to start a conversation."
+  },
+  "advice": {
+   "fr": "Ne réponds pas et bloque le numéro.",
+   "en": "Don't reply, and block the number."
+  }
+ },
+ {
+  "id": "secrecy",
+  "kind": "text",
+  "cap": 15,
+  "title": {
+   "fr": "Demande de secret",
+   "en": "Asked to keep it secret"
+  },
+  "explanation": {
+   "fr": "On te demande de ne parler à personne : c'est pour t'isoler.",
+   "en": "You're asked not to tell anyone: it's meant to isolate you."
+  },
+  "advice": {
+   "fr": "Parles-en à un proche avant de faire quoi que ce soit.",
+   "en": "Talk to someone you trust before doing anything."
+  }
+ },
+ {
+  "id": "remote_access",
+  "kind": "text",
+  "cap": 35,
+  "title": {
+   "fr": "Prise de contrôle à distance",
+   "en": "Remote access"
+  },
+  "explanation": {
+   "fr": "On te pousse à installer un logiciel de contrôle à distance ou on prétend que ton appareil est infecté.",
+   "en": "You're pushed to install remote-control software, or told your device is infected."
+  },
+  "advice": {
+   "fr": "N'installe jamais AnyDesk ou TeamViewer à la demande d'un inconnu.",
+   "en": "Never install AnyDesk or TeamViewer because a stranger asked."
+  }
+ },
+ {
+  "id": "sextortion",
+  "kind": "text",
+  "cap": 40,
+  "title": {
+   "fr": "Faux chantage",
+   "en": "Fake blackmail"
+  },
+  "explanation": {
+   "fr": "On prétend avoir des images intimes de toi pour te faire payer. C'est presque toujours du bluff.",
+   "en": "Someone claims to have intimate images of you to make you pay. It's almost always a bluff."
+  },
+  "advice": {
+   "fr": "Ne paie pas et ne réponds pas. Change ton mot de passe s'il est cité.",
+   "en": "Don't pay or reply. Change your password if it's quoted."
+  }
+ },
+ {
+  "id": "job_task",
+  "kind": "text",
+  "cap": 35,
+  "title": {
+   "fr": "Faux emploi ou mission rémunérée",
+   "en": "Fake job or paid task"
+  },
+  "explanation": {
+   "fr": "On te propose d'être payé pour des tâches simples (likes, avis) : c'est l'arnaque à la tâche.",
+   "en": "You're offered pay for simple tasks (likes, reviews): it's a task scam."
+  },
+  "advice": {
+   "fr": "Un vrai employeur ne recrute pas par WhatsApp et ne te demande jamais d'avancer de l'argent.",
+   "en": "Real employers don't hire over WhatsApp or ask you to pay upfront."
+  }
+ },
+ {
+  "id": "romance",
+  "kind": "text",
+  "cap": 35,
+  "title": {
+   "fr": "Arnaque sentimentale",
+   "en": "Romance scam"
+  },
+  "explanation": {
+   "fr": "Une relation à distance qui finit par une demande d'argent.",
+   "en": "A long-distance relationship that ends in a request for money."
+  },
+  "advice": {
+   "fr": "N'envoie jamais d'argent à quelqu'un que tu n'as pas rencontré en vrai.",
+   "en": "Never send money to someone you haven't met in person."
+  }
+ },
+ {
+  "id": "fake_shop",
+  "kind": "text",
+  "cap": 25,
+  "title": {
+   "fr": "Prix cassés suspects",
+   "en": "Suspicious bargains"
+  },
+  "explanation": {
+   "fr": "Des réductions énormes, typiques des faux sites de vente.",
+   "en": "Huge discounts, typical of fake shops."
+  },
+  "advice": {
+   "fr": "Vérifie les avis et les mentions légales du site avant d'acheter.",
+   "en": "Check reviews and the site's company details before buying."
+  }
+ },
+ {
+  "id": "inheritance",
+  "kind": "text",
+  "cap": 35,
+  "title": {
+   "fr": "Faux héritage",
+   "en": "Fake inheritance"
+  },
+  "explanation": {
+   "fr": "On t'annonce un héritage ou une grosse somme d'un inconnu.",
+   "en": "You're told about an inheritance or large sum from a stranger."
+  },
+  "advice": {
+   "fr": "Un vrai notaire te contacte par courrier et ne demande pas de frais d'avance.",
+   "en": "A real lawyer contacts you by letter and never asks for upfront fees."
+  }
+ },
+ {
+  "id": "bailiff",
+  "kind": "text",
+  "cap": 20,
+  "title": {
+   "fr": "Faux huissier ou recouvrement",
+   "en": "Fake bailiff or debt collector"
+  },
+  "explanation": {
+   "fr": "Un « huissier » ou un « cabinet de recouvrement » réclame une dette.",
+   "en": "A \"bailiff\" or \"debt collector\" demands payment of a debt."
+  },
+  "advice": {
+   "fr": "Vérifie l'existence de la dette auprès du créancier d'origine avant de payer.",
+   "en": "Check the debt with the original creditor before paying."
+  }
+ },
+ {
+  "id": "ceo_fraud",
+  "kind": "text",
+  "cap": 35,
+  "title": {
+   "fr": "Usurpation d'un dirigeant",
+   "en": "Boss impersonation"
+  },
+  "explanation": {
+   "fr": "Un « dirigeant » demande un virement urgent et confidentiel.",
+   "en": "A \"boss\" asks for an urgent, confidential transfer."
+  },
+  "advice": {
+   "fr": "Rappelle la personne sur son numéro habituel avant tout virement.",
+   "en": "Call the person on their usual number before any transfer."
+  }
+ },
+ {
+  "id": "rib_change",
+  "kind": "text",
+  "cap": 35,
+  "title": {
+   "fr": "Changement de RIB",
+   "en": "Changed bank details"
+  },
+  "explanation": {
+   "fr": "On t'annonce de nouvelles coordonnées bancaires : c'est l'arnaque au faux RIB.",
+   "en": "You're told bank details have changed: the classic payment-diversion fraud."
+  },
+  "advice": {
+   "fr": "Confirme tout changement de RIB par téléphone, au numéro que tu connais déjà.",
+   "en": "Confirm any change of bank details by phone, on a number you already know."
+  }
+ },
+ {
+  "id": "energy_renovation",
+  "kind": "text",
+  "cap": 35,
+  "title": {
+   "fr": "Rénovation « aidée par l'État »",
+   "en": "\"Government-funded\" home upgrade"
+  },
+  "explanation": {
+   "fr": "Travaux d'énergie présentés comme gratuits ou financés par l'État.",
+   "en": "Energy works presented as free or government-funded."
+  },
+  "advice": {
+   "fr": "Vérifie les aides sur france-renov.gouv.fr et ne signe rien sous pression.",
+   "en": "Check grants on the official government website and sign nothing under pressure."
+  }
+ },
+ {
+  "id": "legit_hint",
+  "kind": "text",
+  "cap": -20,
+  "title": {
+   "fr": "Indice de message légitime",
+   "en": "Sign of a genuine message"
+  },
+  "explanation": {
+   "fr": "Le message contient une formule de prudence qu'on trouve dans les vrais messages.",
+   "en": "The message contains a safety reminder typical of genuine messages."
+  },
+  "advice": {
+   "fr": "",
+   "en": ""
+  }
+ },
+ {
+  "id": "url_present",
+  "kind": "url",
+  "cap": 4,
+  "title": {
+   "fr": "Contient un lien",
+   "en": "Contains a link"
+  },
+  "explanation": {
+   "fr": "Le message contient un lien.",
+   "en": "The message contains a link."
+  },
+  "advice": {
+   "fr": "",
+   "en": ""
+  }
+ },
+ {
+  "id": "url_shortener",
+  "kind": "url",
+  "cap": 15,
+  "title": {
+   "fr": "Lien raccourci",
+   "en": "Shortened link"
+  },
+  "explanation": {
+   "fr": "Le lien {domain} cache sa vraie destination.",
+   "en": "The link {domain} hides where it really goes."
+  },
+  "advice": {
+   "fr": "Ne clique pas sur un lien raccourci reçu d'un inconnu.",
+   "en": "Don't click shortened links from strangers."
+  }
+ },
+ {
+  "id": "url_ip",
+  "kind": "url",
+  "cap": 25,
+  "title": {
+   "fr": "Lien vers une adresse IP",
+   "en": "Link to an IP address"
+  },
+  "explanation": {
+   "fr": "Le lien mène à une adresse IP au lieu d'un nom de site : aucun service sérieux ne fait ça.",
+   "en": "The link points to an IP address instead of a site name: no genuine service does that."
+  },
+  "advice": {
+   "fr": "N'ouvre pas ce lien.",
+   "en": "Don't open this link."
+  }
+ },
+ {
+  "id": "url_punycode",
+  "kind": "url",
+  "cap": 25,
+  "title": {
+   "fr": "Adresse codée",
+   "en": "Encoded address"
+  },
+  "explanation": {
+   "fr": "L'adresse {domain} utilise un codage spécial souvent employé pour imiter un site connu.",
+   "en": "The address {domain} uses special encoding often used to mimic a known site."
+  },
+  "advice": {
+   "fr": "N'ouvre pas ce lien.",
+   "en": "Don't open this link."
+  }
+ },
+ {
+  "id": "url_homoglyph",
+  "kind": "url",
+  "cap": 30,
+  "title": {
+   "fr": "Lettres trompeuses",
+   "en": "Look-alike letters"
+  },
+  "explanation": {
+   "fr": "L'adresse {domain} contient des lettres d'un autre alphabet qui ressemblent aux nôtres.",
+   "en": "The address {domain} contains letters from another alphabet that look like ours."
+  },
+  "advice": {
+   "fr": "N'ouvre pas ce lien.",
+   "en": "Don't open this link."
+  }
+ },
+ {
+  "id": "url_risky_tld",
+  "kind": "url",
+  "cap": 10,
+  "title": {
+   "fr": "Extension inhabituelle",
+   "en": "Unusual domain ending"
+  },
+  "explanation": {
+   "fr": "L'adresse se termine par « .{tld} », une extension très utilisée par les faux sites.",
+   "en": "The address ends in \".{tld}\", an ending often used by fake sites."
+  },
+  "advice": {
+   "fr": "Méfie-toi des adresses qui ne finissent pas par l'extension habituelle de l'organisme.",
+   "en": "Be wary of addresses that don't use the organisation's usual ending."
+  }
+ },
+ {
+  "id": "url_brand_mismatch",
+  "kind": "url",
+  "cap": 30,
+  "title": {
+   "fr": "Marque dans une adresse qui n'est pas la sienne",
+   "en": "Brand in an address that isn't theirs"
+  },
+  "explanation": {
+   "fr": "L'adresse {domain} utilise le nom « {brand} » mais n'appartient pas à {brand}.",
+   "en": "The address {domain} uses the name \"{brand}\" but doesn't belong to {brand}."
+  },
+  "advice": {
+   "fr": "Le vrai site de {brand} est {official}. Tape-le toi-même.",
+   "en": "The real {brand} site is {official}. Type it yourself."
+  }
+ },
+ {
+  "id": "url_text_mismatch",
+  "kind": "url",
+  "cap": 25,
+  "title": {
+   "fr": "Le lien ne mène pas chez l'organisme cité",
+   "en": "Link doesn't go to the named organisation"
+  },
+  "explanation": {
+   "fr": "Le message se présente comme {brand}, mais le lien mène à {domain}.",
+   "en": "The message claims to be from {brand}, but the link goes to {domain}."
+  },
+  "advice": {
+   "fr": "Le vrai site de {brand} est {official}.",
+   "en": "The real {brand} site is {official}."
+  }
+ },
+ {
+  "id": "url_lookalike",
+  "kind": "url",
+  "cap": 35,
+  "title": {
+   "fr": "Domaine sosie",
+   "en": "Look-alike domain"
+  },
+  "explanation": {
+   "fr": "{domain} ressemble à {official} mais ce n'est pas le même site.",
+   "en": "{domain} looks like {official} but is a different site."
+  },
+  "advice": {
+   "fr": "Regarde l'adresse lettre par lettre : une seule lettre change tout.",
+   "en": "Read the address letter by letter: one letter changes everything."
+  }
+ },
+ {
+  "id": "url_keywords",
+  "kind": "url",
+  "cap": 18,
+  "title": {
+   "fr": "Mots louches dans l'adresse",
+   "en": "Suspicious words in the address"
+  },
+  "explanation": {
+   "fr": "L'adresse contient des mots comme « {keywords} » pour paraître officielle.",
+   "en": "The address contains words like \"{keywords}\" to look official."
+  },
+  "advice": {
+   "fr": "Un vrai site n'a pas besoin de mettre « suivi » ou « sécurité » dans son nom.",
+   "en": "Real sites don't need words like \"secure\" or \"tracking\" in their name."
+  }
+ },
+ {
+  "id": "url_at_sign",
+  "kind": "url",
+  "cap": 25,
+  "title": {
+   "fr": "Adresse piégée par un « @ »",
+   "en": "Address tricked with \"@\""
+  },
+  "explanation": {
+   "fr": "Tout ce qui est avant le « @ » est ignoré : le lien mène en réalité à {domain}.",
+   "en": "Everything before \"@\" is ignored: the link really goes to {domain}."
+  },
+  "advice": {
+   "fr": "N'ouvre pas ce lien.",
+   "en": "Don't open this link."
+  }
+ },
+ {
+  "id": "url_subdomain_cascade",
+  "kind": "url",
+  "cap": 30,
+  "title": {
+   "fr": "Faux début d'adresse",
+   "en": "Fake start of address"
+  },
+  "explanation": {
+   "fr": "L'adresse commence par « {fake} » mais le vrai site est {domain}.",
+   "en": "The address starts with \"{fake}\" but the real site is {domain}."
+  },
+  "advice": {
+   "fr": "Le vrai site est toujours juste avant la première « / » : lis l'adresse de droite à gauche.",
+   "en": "The real site is always just before the first \"/\": read the address from right to left."
+  }
+ },
+ {
+  "id": "url_official",
+  "kind": "url",
+  "cap": -10,
+  "title": {
+   "fr": "Lien vers un site officiel",
+   "en": "Link to an official site"
+  },
+  "explanation": {
+   "fr": "Le lien mène bien au site officiel de {brand}.",
+   "en": "The link goes to the official {brand} site."
+  },
+  "advice": {
+   "fr": "",
+   "en": ""
+  }
+ },
+ {
+  "id": "phone_premium",
+  "kind": "phone",
+  "cap": 25,
+  "title": {
+   "fr": "Numéro surtaxé",
+   "en": "Premium-rate number"
+  },
+  "explanation": {
+   "fr": "Le numéro {number} est surtaxé : l'appel peut te coûter cher.",
+   "en": "The number {number} is premium-rate: calling it can cost a lot."
+  },
+  "advice": {
+   "fr": "Ne rappelle pas un numéro surtaxé reçu par message.",
+   "en": "Don't call back a premium-rate number from a message."
+  }
+ },
+ {
+  "id": "phone_telemarketing",
+  "kind": "phone",
+  "cap": 10,
+  "title": {
+   "fr": "Numéro de démarchage",
+   "en": "Telemarketing number"
+  },
+  "explanation": {
+   "fr": "Le numéro {number} fait partie des tranches réservées par l'Arcep au démarchage commercial.",
+   "en": "The number {number} is in a range reserved by the French regulator for telemarketing."
+  },
+  "advice": {
+   "fr": "Tu n'as aucune obligation de répondre ni d'accepter quoi que ce soit.",
+   "en": "You don't have to answer or agree to anything."
+  }
+ },
+ {
+  "id": "phone_mobile_official",
+  "kind": "phone",
+  "cap": 25,
+  "title": {
+   "fr": "Mobile qui se dit officiel",
+   "en": "Mobile posing as official"
+  },
+  "explanation": {
+   "fr": "Une administration ou une banque qui te contacte depuis un numéro de portable ({number}), c'est très suspect.",
+   "en": "A government body or bank contacting you from a mobile number ({number}) is very suspicious."
+  },
+  "advice": {
+   "fr": "Rappelle l'organisme sur le numéro indiqué sur son site officiel.",
+   "en": "Call the organisation on the number listed on its official website."
+  }
+ },
+ {
+  "id": "phone_foreign",
+  "kind": "phone",
+  "cap": 8,
+  "title": {
+   "fr": "Indicatif étranger",
+   "en": "Foreign number"
+  },
+  "explanation": {
+   "fr": "Le numéro {number} vient de l'étranger ({country}).",
+   "en": "The number {number} is from abroad ({country})."
+  },
+  "advice": {
+   "fr": "Ne rappelle pas un numéro étranger inconnu : l'appel peut être facturé cher.",
+   "en": "Don't call back unknown foreign numbers: it can be expensive."
+  }
+ },
+ {
+  "id": "small_amount",
+  "kind": "text",
+  "cap": 10,
+  "title": {
+   "fr": "Petite somme",
+   "en": "Small amount"
+  },
+  "explanation": {
+   "fr": "Une petite somme ({amount}) est mentionnée : c'est souvent l'appât.",
+   "en": "A small amount ({amount}) is mentioned: often the bait."
+  },
+  "advice": {
+   "fr": "",
+   "en": ""
+  }
+ }
+]

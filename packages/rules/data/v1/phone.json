@@ -1,0 +1,16 @@
+{
+  "telemarketingPrefixesFR": {
+    "prefixes": ["+33162", "+33163", "+33270", "+33271", "+33377", "+33378", "+33424", "+33425", "+33568", "+33569", "+33948", "+33949"],
+    "source": "https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/la-numerotation.html",
+    "sourceDecision": "https://www.arcep.fr/uploads/tx_gsavis/22-1583.pdf",
+    "verifiedAt": "2026-12-16",
+    "note": "Préfixes réservés par l'Arcep aux appels de démarchage commercial en métropole depuis le 01/01/2023. Outre-mer (09475-09479) à vérifier avant ajout."
+  },
+  "premiumPrefixesFR": {
+    "prefixes": ["+3389"],
+    "source": "https://www.arcep.fr/mes-demarches-et-services/entreprises/fiches-pratiques/plan-numerotation-professionnels.html",
+    "verifiedAt": "[À VÉRIFIER]",
+    "note": "Le type PREMIUM_RATE de libphonenumber-js couvre aussi les autres pays."
+  },
+  "fictionRangesFR": ["+33199", "+336399"]
+}

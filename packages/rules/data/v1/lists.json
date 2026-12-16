@@ -1,0 +1,18 @@
+{
+  "shorteners": {
+    "$comment": "Services publics de raccourcissement d'URL. Les raccourcisseurs officiels d'une marque (amzn.to…) sont dans brands.json et ne sont pas signalés.",
+    "domains": ["bit.ly","bitly.com","tinyurl.com","goo.su","ow.ly","is.gd","v.gd","cutt.ly","rebrand.ly","shorturl.at","t.ly","tiny.cc","rb.gy","s.id","buff.ly","bl.ink","urlz.fr","shorturl.asia","tiny.one","short.gy","l.ead.me","qrco.de","shorter.me","t2m.io","clck.ru","u.to","x.gd","linktr.ee","surl.li","shor.by","tinu.be","lnk.to","bitly.ws","2u.pm","is.gd","ouo.io","adf.ly","shrtco.de","tny.im","snip.ly","bc.vc","trib.al","hyperurl.co","soo.gd","s.free.fr","lc.cx","t.co"]
+  },
+  "riskyTlds": {
+    "$comment": "Liste heuristique interne d'extensions souvent vues dans l'hameçonnage. Poids faible, jamais suffisante seule. À réviser avec les flux publics (phase 4).",
+    "tlds": ["top","xyz","icu","buzz","cyou","rest","sbs","cfd","live","online","site","shop","click","info","vip","monster","bond","lol","mom","tk","ml","ga","cf","gq","ru","su","support","help","work","link","club","store","fun","space","website","life","pw","cc","ws","cn","quest","bar","beauty","hair","skin","autos","boats","homes","motorcycles","yachts","zip","mov","run","win","bid","loan","date","party","review","stream","trade","men","cam","gdn","kim","ink","sa.com","in.net","us.com"]
+  },
+  "urlKeywords": {
+    "$comment": "Mots qui, dans un nom de domaine non officiel, cherchent à paraître légitimes. Comparés aux segments du nom d'hôte (séparés par . et -) et en sous-chaîne si longueur ≥ 6.",
+    "words": ["suivi","colis","livraison","livreur","tracking","track","trace","parcel","delivery","redelivery","redeliver","package","secure","securite","secur","verif","verify","verification","validation","valider","confirm","confirmation","login","signin","connexion","connect","compte","account","update","maj","miseajour","remboursement","rembourse","refund","amende","amendes","fine","fines","toll","tolls","peage","paiement","payment","pay","billing","facture","invoice","support","assistance","service","client","customer","unlock","debloquer","deblocage","recovery","recover","wallet","gouv","gov","official","officiel","portail","portal","espace","auth","authentification","identity","identite","alert","alerte","notice","avis","dossier","ticket","pv","antai","vitale","cpf","impot","tax","taxes","rebate","prime","aide","aides","renov"]
+  },
+  "freeMail": {
+    "$comment": "Webmails gratuits : une marque ou une administration n'écrit pas depuis ces domaines (signal utilisé en phase 2 pour les .eml).",
+    "domains": ["gmail.com","googlemail.com","outlook.com","outlook.fr","hotmail.com","hotmail.fr","live.com","live.fr","yahoo.com","yahoo.fr","aol.com","icloud.com","me.com","gmx.com","gmx.fr","proton.me","protonmail.com","laposte.net","orange.fr","wanadoo.fr","free.fr","sfr.fr","yandex.com","mail.com","zoho.com"]
+  }
+}

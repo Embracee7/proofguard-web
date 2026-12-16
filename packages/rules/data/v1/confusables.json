@@ -1,0 +1,10 @@
+{
+  "$comment": "Sous-ensemble des confusables Unicode (UTS #39) visuellement proches de lettres latines minuscules. NFKC gère déjà les formes pleine largeur et mathématiques. Source : https://www.unicode.org/Public/security/latest/confusables.txt",
+  "map": {
+    "а":"a","е":"e","о":"o","р":"p","с":"c","у":"y","х":"x","і":"i","ј":"j","ѕ":"s","ԁ":"d","ԛ":"q","ԝ":"w","һ":"h","ӏ":"l","ɡ":"g","ɩ":"i","ɑ":"a","ο":"o","α":"a","ν":"v","τ":"t","κ":"k","ι":"i","ρ":"p","υ":"u","ϲ":"c","ѡ":"w","ս":"u","օ":"o","ց":"g","ո":"n","ɛ":"e","ʏ":"y","ʟ":"l","ɴ":"n","ʀ":"r","ᴅ":"d","ᴇ":"e","ᴏ":"o","ᴛ":"t","ᴜ":"u","ı":"i","ȷ":"j","ł":"l","ø":"o","đ":"d","ħ":"h"
+  },
+  "skeleton": {
+    "$comment": "Substitutions chiffres/lettres utilisées pour comparer des domaines (amaz0n, paypa1).",
+    "pairs": [["0","o"],["1","l"],["3","e"],["4","a"],["5","s"],["7","t"],["8","b"],["9","g"],["rn","m"],["vv","w"],["cl","d"],["i","l"]]
+  }
+}
