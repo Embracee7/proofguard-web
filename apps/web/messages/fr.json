@@ -24,7 +24,7 @@
   },
   "home": {
     "eyebrow": "Anti-arnaque, gratuit et privé",
-    "title": "Un doute sur un message ? Vérifie-le avant de cliquer.",
+    "title": "Un doute sur un message ? Vérifie-le <mark>avant de cliquer</mark>.",
     "lead": "Colle un SMS, un mail ou un lien. ProofGuard repère les signaux d'arnaque et t'explique quoi faire, en une seconde, sans rien envoyer sur Internet.",
     "cta": "Vérifier un message",
     "ctaLink": "Vérifier un lien",
@@ -46,14 +46,20 @@
       "s2t": "On l'analyse sur ton appareil",
       "s2d": "Le texte ne quitte jamais ton téléphone ou ton ordinateur. Ça marche même hors connexion.",
       "s3t": "Tu sais quoi faire",
-      "s3d": "Les passages suspects sont surlignés, expliqués en une phrase, avec le bon réflexe."
+      "s3d": "Les passages suspects sont surlignés, expliqués en une phrase, avec le bon réflexe.",
+      "kicker": "En 3 gestes"
     },
     "privacy": {
       "title": "Rien ne quitte ton appareil",
       "body": "Pas de compte, pas de pub, pas de traceur. L'analyse tourne dans ton navigateur : nous ne voyons jamais tes messages. Le code du moteur est public pour que chacun puisse le vérifier.",
       "p1": "Analyse 100 % locale",
       "p2": "Fonctionne hors connexion",
-      "p3": "Aucun cookie publicitaire"
+      "p3": "Aucun cookie publicitaire",
+      "kicker": "Vie privée",
+      "device": "Ton appareil",
+      "engine": "Moteur ProofGuard",
+      "internet": "Internet",
+      "zero": "requête envoyée pendant l'analyse. C'est vérifié par nos tests automatiques."
     },
     "examples": {
       "title": "Teste un exemple",
@@ -62,14 +68,78 @@
       "colis": "Faux colis",
       "banque": "Faux conseiller bancaire",
       "proche": "« Coucou maman, nouveau numéro »",
-      "amende": "Fausse amende"
+      "amende": "Fausse amende",
+      "kicker": "Exemples fictifs",
+      "channel": {
+        "sms": "SMS",
+        "call": "Appel",
+        "chat": "Messagerie"
+      }
     },
     "victim": {
       "title": "Tu as déjà cliqué, payé ou donné un code ?",
       "body": "Ne reste pas seul. Fais opposition sur ta carte auprès de ta banque si tu as donné ses numéros, puis fais-toi aider :",
       "c17": "17cyber.gouv.fr : l'assistance officielle pour les victimes, 24 h/24",
       "info": "Info Escroqueries : 0 805 805 817 (gratuit, du lundi au vendredi, 9 h – 18 h 30)",
-      "sms": "Un SMS frauduleux ? Transfère-le gratuitement au 33700."
+      "sms": "Un SMS frauduleux ? Transfère-le gratuitement au 33700.",
+      "kicker": "Urgence",
+      "t17": "17Cyber",
+      "t17d": "L'assistance officielle pour les victimes, 24 h/24",
+      "tInfo": "0 805 805 817",
+      "tInfod": "Info Escroqueries : gratuit, du lundi au vendredi, 9 h – 18 h 30",
+      "tSms": "33700",
+      "tSmsd": "Transfère-y gratuitement un SMS frauduleux"
+    },
+    "quick": {
+      "label": "Colle le message suspect",
+      "placeholder": "SMS, mail, WhatsApp… colle-le ici",
+      "submit": "Analyser",
+      "paste": "Coller et analyser",
+      "or": "Ou vérifier",
+      "link": "un lien",
+      "number": "un numéro",
+      "shortcut": "Ctrl + Entrée pour analyser"
+    },
+    "trust": [
+      "Gratuit, sans pub",
+      "Sans compte",
+      "Marche hors connexion"
+    ],
+    "demo": {
+      "caption": "Vraie analyse du moteur sur un SMS fictif",
+      "replay": "Rejouer l'analyse",
+      "file": "Dossier",
+      "found": "Repéré",
+      "score": "Score de risque"
+    },
+    "types": {
+      "title": "Ce que le moteur sait reconnaître",
+      "names": {
+        "colis": "Faux colis",
+        "faux-livreur-code": "Faux livreur qui demande un code",
+        "compte-bloque": "Compte « bloqué »",
+        "faux-conseiller-bancaire": "Faux conseiller bancaire",
+        "arnaque-au-proche": "« Coucou maman, nouveau numéro »",
+        "organisme-officiel": "Faux organisme officiel",
+        "faux-gain-remboursement": "Faux gain ou remboursement",
+        "faux-support-technique": "Faux support technique",
+        "sextorsion": "Sextorsion",
+        "faux-recrutement": "Fausse offre d'emploi",
+        "arnaque-sentimentale": "Arnaque sentimentale",
+        "faux-site-vente": "Faux site de vente",
+        "faux-heritage": "Faux héritage",
+        "faux-huissier": "Faux huissier",
+        "arnaque-au-president": "Arnaque au président",
+        "faux-rib": "Faux changement de RIB",
+        "renovation-energetique": "Fausse aide à la rénovation",
+        "faux-placement-crypto": "Faux placement crypto",
+        "mauvais-numero": "« Désolé, mauvais numéro »",
+        "faux-acheteur-vendeur": "Faux acheteur sur une annonce",
+        "faux-pret": "Faux prêt",
+        "faux-recouvrement-fonds": "Faux récupérateur de fonds",
+        "faux-paiement-avance": "Location ou animal à payer d'avance",
+        "faux-lien": "Lien piégé"
+      }
     }
   },
   "checker": {
@@ -92,7 +162,16 @@
     "offline": "Hors connexion : l'analyse fonctionne quand même",
     "empty": "Le résultat s'affichera ici dès que tu colles un message.",
     "analyzing": "Analyse…",
-    "tooLong": "Message tronqué à 20 000 caractères."
+    "tooLong": "Message tronqué à 20 000 caractères.",
+    "tabs": {
+      "text": "Message",
+      "url": "Lien",
+      "phone": "Numéro"
+    },
+    "tabsLabel": "Que veux-tu vérifier ?",
+    "tryTitle": "Pas de message sous la main ? Essaie un exemple fictif :",
+    "count": "{n} / 20 000",
+    "emptyTitle": "Ton analyse apparaîtra ici"
   },
   "result": {
     "level": {
@@ -106,13 +185,26 @@
     "advice": "Les bons réflexes",
     "highlighted": "Le message, passages suspects surlignés",
     "entities": "Éléments trouvés",
-    "entityKinds": { "url": "Lien (désamorcé)", "phone": "Numéro", "email": "Adresse mail", "iban": "IBAN (masqué)", "amount": "Montant", "brand": "Organisme cité" },
+    "entityKinds": {
+      "url": "Lien (désamorcé)",
+      "phone": "Numéro",
+      "email": "Adresse mail",
+      "iban": "IBAN (masqué)",
+      "amount": "Montant",
+      "brand": "Organisme cité"
+    },
     "disclaimer": "Un score n'est jamais une certitude, et un message sans signal n'est pas forcément sûr.",
     "share": "Demander l'avis d'un proche",
     "shareText": "J'ai vérifié un message avec ProofGuard : « {level} ». Qu'en penses-tu ? Vérifie toi aussi tes messages :",
     "copied": "Lien copié",
     "victimLink": "Tu as déjà cliqué ou payé ? Voici quoi faire",
-    "meta": "Analysé en {ms} ms · règles v{version}"
+    "meta": "Analysé en {ms} ms · règles v{version}",
+    "verdict": "Verdict",
+    "annotated": "Le message annoté",
+    "why": "Pourquoi",
+    "others": "Autres indices",
+    "evidence": "Pièces relevées",
+    "hoverHint": "Survole un numéro pour retrouver le passage."
   },
   "about": {
     "title": "À propos de ProofGuard",

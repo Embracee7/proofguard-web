@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { inter, spaceGrotesk } from "../fonts";
+import { inter, mono, spaceGrotesk } from "../fonts";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SwRegister } from "@/components/SwRegister";
@@ -36,7 +36,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   return (
-    <html lang={locale} className={`${spaceGrotesk.variable} ${inter.variable}`}>
+    <html lang={locale} className={`${spaceGrotesk.variable} ${inter.variable} ${mono.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
           <SiteHeader />

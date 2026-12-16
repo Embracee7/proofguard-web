@@ -8,7 +8,7 @@ test("faux SMS de colis : très probablement une arnaque, surlignages et explica
   await page.goto("/verifier");
   await page.getByLabel("Message à vérifier").fill(FAKE_PARCEL);
   await expect(page.getByRole("heading", { name: "Très probablement une arnaque" })).toBeVisible();
-  await expect(page.getByText(/arnaque au faux colis/)).toBeVisible();
+  await expect(page.locator("section[aria-labelledby=result-title]").getByText(/arnaque au faux colis/)).toBeVisible();
   expect(await page.locator("mark.pg-mark").count()).toBeGreaterThanOrEqual(3);
   // Le lien est désamorcé et jamais cliquable.
   await expect(page.locator('a[href*="laposte-suivi"]')).toHaveCount(0);

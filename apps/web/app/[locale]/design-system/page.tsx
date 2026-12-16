@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { colors, contrast, usedPairs } from "@proofguard/shared";
-import { Gauge } from "@/components/Gauge";
+import { Dial } from "@/components/Dial";
 import { LogoMark } from "@/components/Logo";
 
 export const metadata: Metadata = { title: "Design system", robots: { index: false, follow: false } };
@@ -40,19 +40,20 @@ export default async function DesignSystem({ params }: { params: Promise<{ local
         <h2 className="mb-4 text-2xl">Typographie</h2>
         <p className="font-display text-5xl font-bold">Space Grotesk 700</p>
         <p className="mt-2 text-lg">Inter — texte courant, lisible, auto-hébergée.</p>
+        <p className="pg-label mt-2 text-blue">JetBrains Mono — étiquettes du dossier</p>
       </section>
       <section>
-        <h2 className="mb-4 text-2xl">Jauges</h2>
+        <h2 className="mb-4 text-2xl">Cadrans de score</h2>
         <div className="flex flex-wrap gap-6">
-          <Gauge score={6} level="none" label="6" />
-          <Gauge score={24} level="check" label="24" />
-          <Gauge score={47} level="caution" label="47" />
-          <Gauge score={88} level="scam" label="88" />
+          <Dial score={6} level="none" label="6" size={160} />
+          <Dial score={24} level="check" label="24" size={160} />
+          <Dial score={47} level="caution" label="47" size={160} />
+          <Dial score={88} level="scam" label="88" size={160} />
         </div>
       </section>
       <section>
         <h2 className="mb-4 text-2xl">Surlignages et boutons</h2>
-        <p className="text-lg">Votre colis est <mark className="pg-mark">bloqué</mark>, réglez <mark className="pg-mark">1,99 €</mark> sur <mark className="pg-mark pg-mark--link">laposte-suivi[.]info</mark>.</p>
+        <p className="text-lg">Votre colis est <mark className="pg-mark"><span className="pg-num">1</span>bloqué</mark>, réglez <mark className="pg-mark"><span className="pg-num">2</span>1,99 €</mark> sur <mark className="pg-mark pg-mark--link"><span className="pg-num">3</span>laposte-suivi[.]info</mark>.</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <button type="button" className="min-h-12 rounded-full bg-pink-ink px-6 font-semibold text-white">Action principale</button>
           <button type="button" className="min-h-12 rounded-full border border-line px-6 font-semibold">Action secondaire</button>

@@ -15,3 +15,12 @@ export const inter = localFont({
   // « optional » : pas de second rendu du texte quand la police arrive (meilleur LCP) ; elle sert dès qu'elle est en cache.
   display: "optional",
 });
+
+// Étiquettes d'annotation (« pièces du dossier »). Non bloquante : repli sur la police système à chasse fixe.
+export const mono = localFont({
+  src: "./fonts/jetbrains-mono-500.woff2",
+  weight: "500",
+  variable: "--font-jetbrains",
+  display: "optional",
+  preload: false,
+});

@@ -24,7 +24,7 @@
   },
   "home": {
     "eyebrow": "Free, private scam checker",
-    "title": "Not sure about a message? Check it before you click.",
+    "title": "Not sure about a message? Check it <mark>before you click</mark>.",
     "lead": "Paste a text, email or link. ProofGuard spots scam signs and tells you what to do, in a second, without sending anything over the internet.",
     "cta": "Check a message",
     "ctaLink": "Check a link",
@@ -46,14 +46,20 @@
       "s2t": "We analyse it on your device",
       "s2d": "The text never leaves your phone or computer. It even works offline.",
       "s3t": "You know what to do",
-      "s3d": "Suspicious parts are highlighted and explained in one sentence, with the right reflex."
+      "s3d": "Suspicious parts are highlighted and explained in one sentence, with the right reflex.",
+      "kicker": "In 3 steps"
     },
     "privacy": {
       "title": "Nothing leaves your device",
       "body": "No account, no ads, no tracking. The analysis runs in your browser: we never see your messages. The engine's code is public so anyone can check it.",
       "p1": "100% local analysis",
       "p2": "Works offline",
-      "p3": "No advertising cookies"
+      "p3": "No advertising cookies",
+      "kicker": "Privacy",
+      "device": "Your device",
+      "engine": "ProofGuard engine",
+      "internet": "The internet",
+      "zero": "requests sent during analysis. This is checked by our automated tests."
     },
     "examples": {
       "title": "Try an example",
@@ -62,14 +68,79 @@
       "colis": "Fake parcel",
       "banque": "Fake bank adviser",
       "proche": "\"Hi Mum, new number\"",
-      "amende": "Fake toll fine"
+      "amende": "Fake toll fine",
+      "kicker": "Fictional examples",
+      "channel": {
+        "sms": "SMS",
+        "call": "Call",
+        "chat": "Messaging"
+      }
     },
     "victim": {
       "title": "Already clicked, paid or shared a code?",
       "body": "Don't stay alone with it. If you gave your card details, call your bank to block the card, then get help:",
       "c17": "In France: 17cyber.gouv.fr, official 24/7 support for victims",
       "info": "In France: Info Escroqueries, 0 805 805 817 (free, Mon–Fri, 9am–6:30pm)",
-      "sms": "In France, forward scam texts for free to 33700. [TO COMPLETE: UK and US reporting channels, to be verified]"
+      "sms": "In France, forward scam texts for free to 33700. [TO COMPLETE: UK and US reporting channels, to be verified]",
+      "kicker": "Emergency",
+      "t17": "17Cyber",
+      "t17d": "In France: official 24/7 support for victims",
+      "tInfo": "0 805 805 817",
+      "tInfod": "In France: Info Escroqueries, free, Mon–Fri, 9am–6:30pm",
+      "tSms": "33700",
+      "tSmsd": "In France: forward scam texts there for free",
+      "todo": "[TO COMPLETE: UK and US reporting channels, to be verified]"
+    },
+    "quick": {
+      "label": "Paste the suspicious message",
+      "placeholder": "Text, email, WhatsApp… paste it here",
+      "submit": "Analyse",
+      "paste": "Paste and analyse",
+      "or": "Or check",
+      "link": "a link",
+      "number": "a number",
+      "shortcut": "Ctrl + Enter to analyse"
+    },
+    "trust": [
+      "Free, no ads",
+      "No account",
+      "Works offline"
+    ],
+    "demo": {
+      "caption": "Real engine analysis of a fictional text",
+      "replay": "Replay the analysis",
+      "file": "Case file",
+      "found": "Spotted",
+      "score": "Risk score"
+    },
+    "types": {
+      "title": "What the engine recognises",
+      "names": {
+        "colis": "Fake parcel",
+        "faux-livreur-code": "Fake courier asking for a code",
+        "compte-bloque": "\"Locked\" account",
+        "faux-conseiller-bancaire": "Fake bank adviser",
+        "arnaque-au-proche": "\"Hi Mum, new number\"",
+        "organisme-officiel": "Fake government body",
+        "faux-gain-remboursement": "Fake prize or refund",
+        "faux-support-technique": "Fake tech support",
+        "sextorsion": "Sextortion",
+        "faux-recrutement": "Fake job offer",
+        "arnaque-sentimentale": "Romance scam",
+        "faux-site-vente": "Fake shop",
+        "faux-heritage": "Fake inheritance",
+        "faux-huissier": "Fake debt collector",
+        "arnaque-au-president": "CEO fraud",
+        "faux-rib": "Fake bank details change",
+        "renovation-energetique": "Fake energy grant",
+        "faux-placement-crypto": "Fake crypto investment",
+        "mauvais-numero": "\"Sorry, wrong number\"",
+        "faux-acheteur-vendeur": "Fake marketplace buyer",
+        "faux-pret": "Fake loan",
+        "faux-recouvrement-fonds": "Fake fund recovery",
+        "faux-paiement-avance": "Rental or pet paid upfront",
+        "faux-lien": "Malicious link"
+      }
     }
   },
   "checker": {
@@ -92,7 +163,16 @@
     "offline": "Offline: the analysis still works",
     "empty": "The result will appear here as soon as you paste a message.",
     "analyzing": "Analysing…",
-    "tooLong": "Message cut to 20,000 characters."
+    "tooLong": "Message cut to 20,000 characters.",
+    "tabs": {
+      "text": "Message",
+      "url": "Link",
+      "phone": "Number"
+    },
+    "tabsLabel": "What do you want to check?",
+    "tryTitle": "No message to hand? Try a fictional example:",
+    "count": "{n} / 20 000",
+    "emptyTitle": "Your analysis will appear here"
   },
   "result": {
     "level": {
@@ -106,13 +186,26 @@
     "advice": "What to do",
     "highlighted": "The message, suspicious parts highlighted",
     "entities": "What we found",
-    "entityKinds": { "url": "Link (defanged)", "phone": "Number", "email": "Email address", "iban": "IBAN (masked)", "amount": "Amount", "brand": "Organisation mentioned" },
+    "entityKinds": {
+      "url": "Link (defanged)",
+      "phone": "Number",
+      "email": "Email address",
+      "iban": "IBAN (masked)",
+      "amount": "Amount",
+      "brand": "Organisation mentioned"
+    },
     "disclaimer": "A score is never a certainty, and a message with no signs isn't necessarily safe.",
     "share": "Ask someone you trust",
     "shareText": "I checked a message with ProofGuard: \"{level}\". What do you think? Check your messages too:",
     "copied": "Link copied",
     "victimLink": "Already clicked or paid? Here's what to do",
-    "meta": "Analysed in {ms} ms · rules v{version}"
+    "meta": "Analysed in {ms} ms · rules v{version}",
+    "verdict": "Verdict",
+    "annotated": "The annotated message",
+    "why": "Why",
+    "others": "Other clues",
+    "evidence": "Items found",
+    "hoverHint": "Hover a number to find the passage."
   },
   "about": {
     "title": "About ProofGuard",

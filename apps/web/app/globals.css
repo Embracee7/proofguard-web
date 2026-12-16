@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
-/* Charte ProofGuard — valeurs vérifiées par packages/shared/test/tokens.test.ts */
+/* Charte ProofGuard : les paires texte/fond sont vérifiées par packages/shared/test/tokens.test.ts */
 @theme {
   --color-night: #0b0f2a;
+  --color-deep: #070a1f;
   --color-panel: #151b44;
   --color-line: #2a3270;
   --color-pink: #ff2d6f;
@@ -15,17 +16,26 @@
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
 
-  --animate-mark-in: mark-in 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  --animate-rise: rise 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-mark-in: mark-in 520ms var(--ease-out-expo) both;
+  --animate-rise: rise 600ms var(--ease-out-expo) both;
+  --animate-pop: pop 420ms var(--ease-out-expo) both;
 
   @keyframes mark-in {
     from { background-size: 0% 100%; }
     to { background-size: 100% 100%; }
   }
   @keyframes rise {
-    from { opacity: 0; transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    0% { opacity: 0; transform: scale(0.4); }
+    70% { transform: scale(1.15); }
+    100% { opacity: 1; transform: none; }
   }
 }
 
@@ -33,18 +43,21 @@
   html {
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
   }
   body {
     @apply bg-night font-sans text-white antialiased;
   }
   h1, h2, h3 {
-    @apply font-display font-bold tracking-tight;
+    @apply font-display font-bold;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
+  p { text-wrap: pretty; }
   :focus-visible {
     outline: 3px solid var(--color-blue);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
   ::selection {
     background: var(--color-pink);
@@ -52,26 +65,195 @@
   }
 }
 
-/* Surlignage rose d'un passage suspect : fond qui « se peint » de gauche à droite. */
+/* ---------- Ambiance « table d'enquête » ---------- */
+
+/* Trame de points, fondue sur les bords. */
+.pg-grid {
+  background-image: radial-gradient(color-mix(in oklab, var(--color-blue) 28%, transparent) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+/* Halos lumineux de la nuit. */
+.pg-glow {
+  background:
+    radial-gradient(40rem 26rem at 85% 10%, color-mix(in oklab, var(--color-pink) 22%, transparent), transparent 70%),
+    radial-gradient(36rem 30rem at 0% 60%, color-mix(in oklab, var(--color-blue) 20%, transparent), transparent 70%);
+}
+/* Petite étiquette façon dossier. */
+.pg-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* Contour lumineux pour la carte de saisie. */
+.pg-halo {
+  position: relative;
+  isolation: isolate;
+}
+.pg-halo::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--color-pink), transparent 40%, transparent 60%, var(--color-blue));
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* ---------- Surlignage des passages suspects ---------- */
 .pg-mark {
+  position: relative;
   background-image: linear-gradient(var(--color-pink), var(--color-pink));
   background-repeat: no-repeat;
   background-size: 100% 100%;
   color: var(--color-night);
-  border-radius: 4px;
-  padding: 0 2px;
+  border-radius: 5px;
+  padding: 0.05em 0.2em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   animation: var(--animate-mark-in);
+  transition: box-shadow 200ms, filter 200ms;
 }
-.pg-mark--link {
-  background-image: linear-gradient(var(--color-blue), var(--color-blue));
+.pg-mark--link { background-image: linear-gradient(var(--color-blue), var(--color-blue)); }
+.pg-mark--soft { background-image: linear-gradient(var(--color-muted-dark), var(--color-muted-dark)); }
+.pg-mark[data-active="true"] {
+  box-shadow: 0 0 0 3px var(--color-white, #fff), 0 0 24px 4px color-mix(in oklab, var(--color-pink) 60%, transparent);
+}
+/* Pastille numérotée accrochée au passage : renvoie à l'explication du même numéro. */
+.pg-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.35em;
+  height: 1.35em;
+  margin-right: 0.25em;
+  padding: 0 0.25em;
+  border-radius: 999px;
+  background: var(--color-night);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.68em;
+  font-weight: 500;
+  line-height: 1;
+  vertical-align: 0.12em;
+  animation: var(--animate-pop);
+  animation-delay: inherit;
+}
+.pg-num--solid {
+  background: var(--color-pink);
+  color: var(--color-night);
+}
+.pg-num--blue { background: var(--color-blue); color: var(--color-night); }
+
+/* ---------- Démo du héros ---------- */
+.pg-scan {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 3.5rem;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--color-blue) 35%, transparent) 70%, var(--color-blue) 96%, transparent);
+  opacity: 0;
+  animation: scan 1500ms var(--ease-out-expo) 700ms both;
+}
+@keyframes scan {
+  0% { opacity: 0; transform: translateY(-60%); }
+  12% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(var(--scan-distance, 9rem)); }
+}
+.pg-needle {
+  transform-origin: 50% 100%;
+  animation: needle 1400ms var(--ease-out-expo) var(--needle-delay, 0ms) both;
+}
+@keyframes needle {
+  from { transform: rotate(-90deg); }
+  to { transform: rotate(var(--needle-angle, 0deg)); }
+}
+.pg-arc {
+  animation: arc 1400ms var(--ease-out-expo) var(--needle-delay, 0ms) both;
+}
+@keyframes arc {
+  from { stroke-dashoffset: var(--arc-length); }
+}
+.pg-typing {
+  animation: rise 500ms var(--ease-out-expo) 150ms both;
+}
+
+/* ---------- Bandeau défilant des types d'arnaque ---------- */
+.pg-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 60s linear infinite;
+}
+.pg-marquee:hover { animation-play-state: paused; }
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Apparition au défilement (sans JavaScript) ---------- */
+@supports (animation-timeline: view()) {
+  .pg-reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
+  .pg-marquee { animation: none; flex-wrap: wrap; width: auto; }
+  .pg-reveal { animation: none; }
+}
+
+/* Compteur de score animé (CSS pur, valeur finale affichée si @property n'est pas géré). */
+@property --pg-n {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+.pg-count {
+  counter-reset: pg-n var(--pg-n);
+  --pg-n: var(--pg-target, 0);
+  animation: pg-count 1400ms var(--ease-out-expo) var(--needle-delay, 0ms) both;
+  font-variant-numeric: tabular-nums;
+}
+.pg-count::after { content: counter(pg-n); }
+@keyframes pg-count {
+  from { --pg-n: 0; }
+  to { --pg-n: var(--pg-target, 0); }
+}
+/* Pastille « en direct » */
+.pg-pulse::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 0 0 currentColor;
+  animation: pg-pulse 2s ease-out infinite;
+}
+@keyframes pg-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 60%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+/* Barre d'analyse en cours */
+.pg-busy {
+  background: linear-gradient(90deg, transparent, var(--color-pink), var(--color-blue), transparent);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  animation: pg-busy 900ms linear infinite;
+}
+@keyframes pg-busy {
+  from { background-position: -50% 0; }
+  to { background-position: 150% 0; }
 }
