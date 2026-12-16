@@ -14,7 +14,10 @@ export async function SiteFooter() {
           <p className="max-w-md text-base">{t("tagline")}</p>
           <p className="max-w-md">{t("disclaimer")}</p>
           <p>
-            {t("source")} — <span className="text-pink">[À COMPLÉTER : lien du dépôt]</span>
+            {t("source")} —{" "}
+            <a href="https://github.com/Embracee7/proofguard-web" rel="noopener" className="font-semibold text-white underline decoration-blue decoration-2 underline-offset-4 hover:decoration-pink">
+              github.com/Embracee7/proofguard-web
+            </a>
           </p>
         </div>
         <ul className="space-y-2.5">
