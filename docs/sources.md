@@ -13,7 +13,16 @@ Règle du projet : rien n'est affiché sur le site sans avoir été vérifié à
 
 Remarque : la page de l'Arcep indique que le démarchage téléphonique est interdit depuis le 11 août 2026 (loi du 30 juin 2025). La manière dont cela s'articule avec les préfixes reste à confirmer. Le moteur les signale comme « numéro de démarchage », sans affirmer qu'il s'agit d'une arnaque.
 
+## Hébergement (vérifié le 2026-12-16)
+
+| Information | Source |
+|---|---|
+| Région `cdg1` = Paris (eu-west-3) ; une seule région sur le plan Hobby | vercel.com/docs/regions, vercel.com/docs/functions/configuring-functions/region |
+| Plan Hobby : usage personnel ou non commercial uniquement | vercel.com/legal/terms |
+
 ## Non vérifié (marqué dans le code)
+
+- Adresse et téléphone de Vercel Inc. pour les mentions légales `[À VÉRIFIER]` : seuls d'anciens documents de Vercel (politique de confidentialité 2021) donnent une adresse à Covina (Californie).
 
 - Plage surtaxée +33 89 : détail des tarifs `[À VÉRIFIER]`.
 - Domaines officiels des marques (`brands.json`, `verifiedAt: "[À VÉRIFIER]"`) : à confirmer un par un avant la mise en ligne.

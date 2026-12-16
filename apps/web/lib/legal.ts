@@ -24,7 +24,7 @@ export const PRIVACY: Record<Locale, LegalSection[]> = {
     {
       title: "Journaux techniques de l'hébergeur",
       body: [
-        "Comme tout site, notre hébergeur peut enregistrer des journaux techniques (adresse IP, date, page demandée) pour la sécurité. Ils ne contiennent jamais le contenu des messages vérifiés. Hébergeur et durée de conservation : [À COMPLÉTER].",
+        "Comme tout site, notre hébergeur peut enregistrer des journaux techniques (adresse IP, date, page demandée) pour la sécurité. Ils ne contiennent jamais le contenu des messages vérifiés. Hébergeur : Vercel Inc. (voir les mentions légales). Durée de conservation de ces journaux : [À COMPLÉTER].",
       ],
     },
     {
@@ -53,7 +53,7 @@ export const PRIVACY: Record<Locale, LegalSection[]> = {
     {
       title: "Hosting provider logs",
       body: [
-        "Like any website, our host may keep technical logs (IP address, date, page requested) for security. They never contain the content of the messages you check. Host and retention period: [TO COMPLETE].",
+        "Like any website, our host may keep technical logs (IP address, date, page requested) for security. They never contain the content of the messages you check. Host: Vercel Inc. (see the legal notice). Retention period of these logs: [TO COMPLETE].",
       ],
     },
     {
@@ -69,12 +69,12 @@ export const PRIVACY: Record<Locale, LegalSection[]> = {
 export const LEGAL_NOTICE: Record<Locale, LegalSection[]> = {
   fr: [
     { title: "Éditeur du site", body: ["[À COMPLÉTER : nom ou raison sociale, statut, adresse, e-mail, numéro d'immatriculation le cas échéant]", "Directeur de la publication : [À COMPLÉTER]"] },
-    { title: "Hébergeur", body: ["[À COMPLÉTER : nom, adresse et téléphone de l'hébergeur (hébergement dans l'Union européenne)]"] },
+    { title: "Hébergeur", body: ["Vercel Inc., société de droit américain. Site : vercel.com. Adresse : [À VÉRIFIER : adresse à jour sur vercel.com/legal]. Téléphone : [À VÉRIFIER]. Les fonctions serveur du site sont exécutées dans la région de Paris (France) ; les fichiers statiques sont distribués par le réseau mondial de Vercel."] },
     { title: "Propriété intellectuelle", body: ["Le code du moteur de détection est publié sous licence Apache-2.0. Les règles de détection et les contenus éditoriaux sont publiés sous licence CC BY-SA 4.0. [À COMPLÉTER : confirmer les licences]"] },
   ],
   en: [
     { title: "Publisher", body: ["[TO COMPLETE: name or company, status, address, email, registration number if applicable]", "Publication director: [TO COMPLETE]"] },
-    { title: "Host", body: ["[TO COMPLETE: host name, address and phone (hosting within the European Union)]"] },
+    { title: "Host", body: ["Vercel Inc., a US company. Website: vercel.com. Address: [TO VERIFY: current address on vercel.com/legal]. Phone: [TO VERIFY]. The site's server functions run in the Paris (France) region; static files are served through Vercel's global network."] },
     { title: "Intellectual property", body: ["The detection engine code is published under the Apache-2.0 licence. Detection rules and editorial content are published under CC BY-SA 4.0. [TO COMPLETE: confirm licences]"] },
   ],
 };
