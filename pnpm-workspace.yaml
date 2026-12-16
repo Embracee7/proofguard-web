@@ -6,6 +6,7 @@ allowBuilds:
   sharp: true
   "@parcel/watcher": true
   unrs-resolver: true
+  "@swc/core": false
 minimumReleaseAgeExclude:
   - '@turbo/darwin-64@2.11.16'
   - '@turbo/darwin-arm64@2.11.16'

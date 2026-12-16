@@ -96,7 +96,7 @@ export function extractPhones(text: string, countries: CountryCode[]): PhoneEnti
   const out: PhoneEntity[] = [];
   const seen: { start: number; end: number }[] = [];
   for (const country of countries) {
-    for (const found of findPhoneNumbersInText(text, { defaultCountry: country, v2: true })) {
+    for (const found of findPhoneNumbersInText(text, { defaultCountry: country })) {
       const span = { start: found.startsAt, end: found.endsAt };
       if (overlaps(span, seen)) continue;
       if (!found.number.isPossible()) continue;

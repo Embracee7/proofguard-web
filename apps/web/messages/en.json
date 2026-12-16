@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "title": "ProofGuard — Check a message before you click",
+    "description": "Paste a text, email or link: ProofGuard spots scam signs in a second, right on your device. Free, no ads, no account."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "check": "Check a message",
+    "link": "A link",
+    "number": "A number",
+    "about": "About",
+    "language": "Français",
+    "languageLabel": "Passer en français",
+    "home": "ProofGuard, home"
+  },
+  "footer": {
+    "tagline": "Free, no ads, no account, no tracking. Analysis happens on your device.",
+    "privacy": "Privacy",
+    "legal": "Legal notice",
+    "terms": "Terms of use",
+    "about": "About",
+    "source": "Engine code: open source (Apache-2.0)",
+    "disclaimer": "ProofGuard gives an indication, not a certainty. If in doubt, contact the organisation through a channel you already know."
+  },
+  "home": {
+    "eyebrow": "Free, private scam checker",
+    "title": "Not sure about a message? Check it before you click.",
+    "lead": "Paste a text, email or link. ProofGuard spots scam signs and tells you what to do, in a second, without sending anything over the internet.",
+    "cta": "Check a message",
+    "ctaLink": "Check a link",
+    "ctaNumber": "Check a number",
+    "phone": {
+      "sender": "+44 7••• ••••••",
+      "time": "Today 09:41",
+      "sms": "Royal Mail: your parcel is on hold. Pay the £1.99 fee within 24 hours here: royalmail-redelivery.info/r",
+      "tagFee": "Small fee: the bait",
+      "tagUrgency": "Artificial urgency",
+      "tagLink": "Fake Royal Mail site",
+      "score": "Very likely a scam",
+      "alt": "Example of a fake Royal Mail text analysed by ProofGuard: three passages are highlighted in pink."
+    },
+    "how": {
+      "title": "How it works",
+      "s1t": "Paste the message",
+      "s1d": "Text, email, WhatsApp, link or number: copy it and paste it in the box.",
+      "s2t": "We analyse it on your device",
+      "s2d": "The text never leaves your phone or computer. It even works offline.",
+      "s3t": "You know what to do",
+      "s3d": "Suspicious parts are highlighted and explained in one sentence, with the right reflex."
+    },
+    "privacy": {
+      "title": "Nothing leaves your device",
+      "body": "No account, no ads, no tracking. The analysis runs in your browser: we never see your messages. The engine's code is public so anyone can check it.",
+      "p1": "100% local analysis",
+      "p2": "Works offline",
+      "p3": "No advertising cookies"
+    },
+    "examples": {
+      "title": "Try an example",
+      "lead": "These messages are fictional. Open them in the tool to see how the scam is spotted.",
+      "open": "Analyse this example",
+      "colis": "Fake parcel",
+      "banque": "Fake bank adviser",
+      "proche": "\"Hi Mum, new number\"",
+      "amende": "Fake toll fine"
+    },
+    "victim": {
+      "title": "Already clicked, paid or shared a code?",
+      "body": "Don't stay alone with it. If you gave your card details, call your bank to block the card, then get help:",
+      "c17": "In France: 17cyber.gouv.fr, official 24/7 support for victims",
+      "info": "In France: Info Escroqueries, 0 805 805 817 (free, Mon–Fri, 9am–6:30pm)",
+      "sms": "In France, forward scam texts for free to 33700. [TO COMPLETE: UK and US reporting channels, to be verified]"
+    }
+  },
+  "checker": {
+    "title": "Check a message",
+    "lead": "Paste the text you received. The analysis happens on your device; nothing is sent.",
+    "label": "Message to check",
+    "placeholder": "Paste the text, email or WhatsApp message here…",
+    "paste": "Paste",
+    "clear": "Clear",
+    "linkTitle": "Check a link",
+    "linkLead": "Paste a website address or a link you received. We don't open it: we analyse it on your device.",
+    "linkLabel": "Link or website address",
+    "linkPlaceholder": "e.g. royalmail-redelivery.info/parcel",
+    "numberTitle": "Check a number",
+    "numberLead": "Did a number call or text you? Check whether it is premium-rate, telemarketing or foreign.",
+    "numberLabel": "Phone number",
+    "numberPlaceholder": "e.g. +44 20 7946 0000",
+    "numberNote": "We don't keep a list of \"reported\" numbers: numbers are often spoofed, and blaming a number could mean blaming an innocent person. Suspicious call? Hang up and call the organisation back yourself.",
+    "local": "Local analysis: nothing leaves your device",
+    "offline": "Offline: the analysis still works",
+    "empty": "The result will appear here as soon as you paste a message.",
+    "analyzing": "Analysing…",
+    "tooLong": "Message cut to 20,000 characters."
+  },
+  "result": {
+    "level": {
+      "none": "No obvious sign",
+      "check": "Worth checking",
+      "caution": "Be careful",
+      "scam": "Very likely a scam"
+    },
+    "scoreLabel": "Risk score: {score} out of 100",
+    "signals": "What we spotted",
+    "advice": "What to do",
+    "highlighted": "The message, suspicious parts highlighted",
+    "entities": "What we found",
+    "entityKinds": { "url": "Link (defanged)", "phone": "Number", "email": "Email address", "iban": "IBAN (masked)", "amount": "Amount", "brand": "Organisation mentioned" },
+    "disclaimer": "A score is never a certainty, and a message with no signs isn't necessarily safe.",
+    "share": "Ask someone you trust",
+    "shareText": "I checked a message with ProofGuard: \"{level}\". What do you think? Check your messages too:",
+    "copied": "Link copied",
+    "victimLink": "Already clicked or paid? Here's what to do",
+    "meta": "Analysed in {ms} ms · rules v{version}"
+  },
+  "about": {
+    "title": "About ProofGuard",
+    "body": "ProofGuard is a free, ad-free public-interest tool that helps everyone spot scams and react. The analysis runs on your device. The detection engine is open source.",
+    "who": "Who we are: [TO COMPLETE]",
+    "method": "How we measure quality",
+    "methodBody": "The engine is evaluated on a corpus of fictional messages (scams and genuine messages) and on a separate control set that is never used to tune the rules. Results are published with each rules version."
+  },
+  "legal": {
+    "draft": "Working draft to be reviewed: [TO COMPLETE] sections still need filling in.",
+    "privacyTitle": "Privacy policy",
+    "legalTitle": "Legal notice",
+    "termsTitle": "Terms of use"
+  },
+  "pwa": {
+    "offlineReady": "ProofGuard now works offline."
+  }
+}

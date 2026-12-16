@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "title": "ProofGuard — Vérifie un message avant de cliquer",
+    "description": "Colle un SMS, un mail ou un lien : ProofGuard repère les signaux d'arnaque en 1 seconde, directement sur ton appareil. Gratuit, sans pub, sans compte."
+  },
+  "nav": {
+    "skip": "Aller au contenu",
+    "check": "Vérifier un message",
+    "link": "Un lien",
+    "number": "Un numéro",
+    "about": "À propos",
+    "language": "English",
+    "languageLabel": "Switch to English",
+    "home": "ProofGuard, accueil"
+  },
+  "footer": {
+    "tagline": "Gratuit, sans pub, sans compte, sans traceur. L'analyse se fait sur ton appareil.",
+    "privacy": "Confidentialité",
+    "legal": "Mentions légales",
+    "terms": "Conditions d'utilisation",
+    "about": "À propos",
+    "source": "Code du moteur : open source (Apache-2.0)",
+    "disclaimer": "ProofGuard donne une indication, pas une certitude. En cas de doute, contacte l'organisme par un moyen que tu connais déjà."
+  },
+  "home": {
+    "eyebrow": "Anti-arnaque, gratuit et privé",
+    "title": "Un doute sur un message ? Vérifie-le avant de cliquer.",
+    "lead": "Colle un SMS, un mail ou un lien. ProofGuard repère les signaux d'arnaque et t'explique quoi faire, en une seconde, sans rien envoyer sur Internet.",
+    "cta": "Vérifier un message",
+    "ctaLink": "Vérifier un lien",
+    "ctaNumber": "Vérifier un numéro",
+    "phone": {
+      "sender": "+33 6 •• •• •• ••",
+      "time": "Aujourd'hui 09:41",
+      "sms": "La Poste : votre colis est bloqué. Réglez 1,99 € de frais sous 24h ici : laposte-suivi.info/r",
+      "tagFee": "Petits frais : l'appât",
+      "tagUrgency": "Urgence artificielle",
+      "tagLink": "Faux site La Poste",
+      "score": "Très probablement une arnaque",
+      "alt": "Exemple de faux SMS La Poste analysé par ProofGuard : trois passages sont surlignés en rose."
+    },
+    "how": {
+      "title": "Comment ça marche",
+      "s1t": "Colle le message",
+      "s1d": "SMS, mail, WhatsApp, lien ou numéro : copie-le et colle-le dans la case.",
+      "s2t": "On l'analyse sur ton appareil",
+      "s2d": "Le texte ne quitte jamais ton téléphone ou ton ordinateur. Ça marche même hors connexion.",
+      "s3t": "Tu sais quoi faire",
+      "s3d": "Les passages suspects sont surlignés, expliqués en une phrase, avec le bon réflexe."
+    },
+    "privacy": {
+      "title": "Rien ne quitte ton appareil",
+      "body": "Pas de compte, pas de pub, pas de traceur. L'analyse tourne dans ton navigateur : nous ne voyons jamais tes messages. Le code du moteur est public pour que chacun puisse le vérifier.",
+      "p1": "Analyse 100 % locale",
+      "p2": "Fonctionne hors connexion",
+      "p3": "Aucun cookie publicitaire"
+    },
+    "examples": {
+      "title": "Teste un exemple",
+      "lead": "Ces messages sont fictifs. Ouvre-les dans l'outil pour voir comment on repère l'arnaque.",
+      "open": "Analyser cet exemple",
+      "colis": "Faux colis",
+      "banque": "Faux conseiller bancaire",
+      "proche": "« Coucou maman, nouveau numéro »",
+      "amende": "Fausse amende"
+    },
+    "victim": {
+      "title": "Tu as déjà cliqué, payé ou donné un code ?",
+      "body": "Ne reste pas seul. Fais opposition sur ta carte auprès de ta banque si tu as donné ses numéros, puis fais-toi aider :",
+      "c17": "17cyber.gouv.fr : l'assistance officielle pour les victimes, 24 h/24",
+      "info": "Info Escroqueries : 0 805 805 817 (gratuit, du lundi au vendredi, 9 h – 18 h 30)",
+      "sms": "Un SMS frauduleux ? Transfère-le gratuitement au 33700."
+    }
+  },
+  "checker": {
+    "title": "Vérifier un message",
+    "lead": "Colle le texte reçu. L'analyse se fait sur ton appareil, rien n'est envoyé.",
+    "label": "Message à vérifier",
+    "placeholder": "Colle ici le SMS, le mail ou le message WhatsApp…",
+    "paste": "Coller",
+    "clear": "Effacer",
+    "linkTitle": "Vérifier un lien",
+    "linkLead": "Colle l'adresse d'un site ou d'un lien reçu. On ne l'ouvre pas : on l'analyse sur ton appareil.",
+    "linkLabel": "Lien ou adresse du site",
+    "linkPlaceholder": "ex. laposte-suivi.info/colis",
+    "numberTitle": "Vérifier un numéro",
+    "numberLead": "Un numéro t'a appelé ou écrit ? Vérifie s'il est surtaxé, réservé au démarchage ou étranger.",
+    "numberLabel": "Numéro de téléphone",
+    "numberPlaceholder": "ex. 01 62 12 34 56",
+    "numberNote": "Nous ne tenons pas de liste de numéros « signalés » : un numéro peut être usurpé, et accuser un numéro reviendrait à accuser un innocent. Un appel suspect ? Raccroche et rappelle toi-même l'organisme.",
+    "local": "Analyse locale : rien ne quitte ton appareil",
+    "offline": "Hors connexion : l'analyse fonctionne quand même",
+    "empty": "Le résultat s'affichera ici dès que tu colles un message.",
+    "analyzing": "Analyse…",
+    "tooLong": "Message tronqué à 20 000 caractères."
+  },
+  "result": {
+    "level": {
+      "none": "Aucun signal évident",
+      "check": "À vérifier",
+      "caution": "Prudence",
+      "scam": "Très probablement une arnaque"
+    },
+    "scoreLabel": "Score de risque : {score} sur 100",
+    "signals": "Ce qu'on a repéré",
+    "advice": "Les bons réflexes",
+    "highlighted": "Le message, passages suspects surlignés",
+    "entities": "Éléments trouvés",
+    "entityKinds": { "url": "Lien (désamorcé)", "phone": "Numéro", "email": "Adresse mail", "iban": "IBAN (masqué)", "amount": "Montant", "brand": "Organisme cité" },
+    "disclaimer": "Un score n'est jamais une certitude, et un message sans signal n'est pas forcément sûr.",
+    "share": "Demander l'avis d'un proche",
+    "shareText": "J'ai vérifié un message avec ProofGuard : « {level} ». Qu'en penses-tu ? Vérifie toi aussi tes messages :",
+    "copied": "Lien copié",
+    "victimLink": "Tu as déjà cliqué ou payé ? Voici quoi faire",
+    "meta": "Analysé en {ms} ms · règles v{version}"
+  },
+  "about": {
+    "title": "À propos de ProofGuard",
+    "body": "ProofGuard est un outil gratuit, sans publicité et d'intérêt général, qui aide chacun à repérer une arnaque et à réagir. L'analyse se fait sur ton appareil. Le moteur de détection est open source.",
+    "who": "Qui sommes-nous : [À COMPLÉTER]",
+    "method": "Comment on mesure la qualité",
+    "methodBody": "Le moteur est évalué sur un corpus de messages fictifs (arnaques et messages légitimes) et sur un jeu de contrôle séparé, jamais utilisé pour régler les règles. Les résultats sont publiés avec chaque version des règles."
+  },
+  "legal": {
+    "draft": "Version de travail à faire relire : les passages [À COMPLÉTER] restent à remplir.",
+    "privacyTitle": "Politique de confidentialité",
+    "legalTitle": "Mentions légales",
+    "termsTitle": "Conditions d'utilisation"
+  },
+  "pwa": {
+    "offlineReady": "ProofGuard fonctionne maintenant hors connexion."
+  }
+}

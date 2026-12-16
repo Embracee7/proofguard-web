@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* Charte ProofGuard — valeurs vérifiées par packages/shared/test/tokens.test.ts */
+@theme {
+  --color-night: #0b0f2a;
+  --color-panel: #151b44;
+  --color-line: #2a3270;
+  --color-pink: #ff2d6f;
+  --color-pink-ink: #e0115f;
+  --color-blue: #6c8cff;
+  --color-blue-ink: #3a56d4;
+  --color-mist: #f2f3fb;
+  --color-muted-dark: #c4cbec;
+  --color-muted-light: #4b5275;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-mark-in: mark-in 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-rise: rise 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes mark-in {
+    from { background-size: 0% 100%; }
+    to { background-size: 100% 100%; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-night font-sans text-white antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display font-bold tracking-tight;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-pink);
+    color: var(--color-night);
+  }
+}
+
+/* Surlignage rose d'un passage suspect : fond qui « se peint » de gauche à droite. */
+.pg-mark {
+  background-image: linear-gradient(var(--color-pink), var(--color-pink));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  color: var(--color-night);
+  border-radius: 4px;
+  padding: 0 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: var(--animate-mark-in);
+}
+.pg-mark--link {
+  background-image: linear-gradient(var(--color-blue), var(--color-blue));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
