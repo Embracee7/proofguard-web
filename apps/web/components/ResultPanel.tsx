@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import { getScam } from "@/lib/scams";
 import { AlertTriangle, CheckCircle2, Info, Share2, ShieldAlert, ArrowRight } from "lucide-react";
 import type { AnalysisResult, Level } from "@proofguard/shared";
 import { annotate, toneOf } from "@/lib/annotate";
@@ -175,8 +176,13 @@ export function ResultPanel({ text, result, showText = true }: { text: string; r
           {copied ? t("copied") : t("share")}
         </button>
         {result.level !== "none" && (
-          <Link href={{ pathname: "/", hash: "victime" }} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-5 font-semibold text-muted-dark transition hover:border-pink hover:text-white">
+          <Link href="/urgence" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-5 font-semibold text-muted-dark transition hover:border-pink hover:text-white">
             {t("victimLink")} <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+        )}
+        {result.scamType && getScam(result.scamType) && (
+          <Link href={{ pathname: "/arnaques/[slug]", params: { slug: result.scamType } }} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-5 font-semibold text-muted-dark transition hover:border-blue hover:text-white">
+            Fiche : {getScam(result.scamType)!.title} <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         )}
       </div>

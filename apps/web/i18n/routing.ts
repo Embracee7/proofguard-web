@@ -17,6 +17,11 @@ export const routing = defineRouting({
     "/mentions-legales": { fr: "/mentions-legales", en: "/legal-notice" },
     "/conditions": { fr: "/conditions", en: "/terms" },
     "/design-system": "/design-system",
+    "/arnaques": { fr: "/arnaques", en: "/scams" },
+    "/arnaques/[slug]": { fr: "/arnaques/[slug]", en: "/scams/[slug]" },
+    "/urgence": { fr: "/urgence", en: "/emergency" },
+    "/jeu": { fr: "/jeu", en: "/game" },
+    "/reflexes": { fr: "/reflexes", en: "/reflexes" },
   },
 });
 

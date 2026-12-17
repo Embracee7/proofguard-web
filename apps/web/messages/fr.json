@@ -11,7 +11,12 @@
     "about": "À propos",
     "language": "English",
     "languageLabel": "Switch to English",
-    "home": "ProofGuard, accueil"
+    "home": "ProofGuard, accueil",
+    "scams": "Arnaques",
+    "game": "Le jeu",
+    "reflexes": "Réflexes",
+    "emergency": "Je me suis fait avoir",
+    "menu": "Menu"
   },
   "footer": {
     "tagline": "Gratuit, sans pub, sans compte, sans traceur. L'analyse se fait sur ton appareil.",

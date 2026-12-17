@@ -11,7 +11,12 @@
     "about": "About",
     "language": "Français",
     "languageLabel": "Passer en français",
-    "home": "ProofGuard, home"
+    "home": "ProofGuard, home",
+    "scams": "Scams",
+    "game": "Game",
+    "reflexes": "Reflexes",
+    "emergency": "I got scammed",
+    "menu": "Menu"
   },
   "footer": {
     "tagline": "Free, no ads, no account, no tracking. Analysis happens on your device.",

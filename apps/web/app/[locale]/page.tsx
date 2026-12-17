@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowRight, Check, Cpu, LifeBuoy, MessageSquareText, Phone, Smartphone, WifiOff, Lock, ShieldCheck, ExternalLink } from "lucide-react";
+import { ArrowRight, Check, Cpu, LifeBuoy, MessageSquareText, Phone, Smartphone, WifiOff, Lock, ShieldCheck, ExternalLink, Gamepad2, BookOpen, ListChecks } from "lucide-react";
 import { getDefaultDetector } from "@proofguard/detector";
 import type { Locale } from "@proofguard/shared";
 import { Link } from "@/i18n/navigation";
@@ -209,6 +209,34 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
+      {/* ---------- Apprendre ---------- */}
+      <section className="bg-night">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+          <p className="pg-label text-blue">Apprendre à les repérer</p>
+          <h2 className="mt-2 max-w-3xl text-4xl sm:text-5xl">Le meilleur antivirus, c'est toi. Entraîne-toi.</h2>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            <Link href="/jeu" className="group relative flex flex-col gap-3 overflow-hidden rounded-[1.75rem] bg-pink p-7 text-night transition hover:-translate-y-1">
+              <Gamepad2 aria-hidden="true" className="size-9" />
+              <span className="font-display text-2xl font-bold">Arnaque ou pas ?</span>
+              <span className="font-medium">10 messages, une explication après chaque réponse. Défie ta famille.</span>
+              <span className="mt-auto inline-flex items-center gap-1 pt-3 font-bold">Jouer <ArrowRight aria-hidden="true" className="size-4 transition group-hover:translate-x-1" /></span>
+            </Link>
+            <Link href="/arnaques" className="group flex flex-col gap-3 rounded-[1.75rem] border border-line bg-panel p-7 transition hover:-translate-y-1 hover:border-blue">
+              <BookOpen aria-hidden="true" className="size-9 text-blue" />
+              <span className="font-display text-2xl font-bold">24 fiches arnaques</span>
+              <span className="text-muted-dark">Faux colis, faux conseiller, arnaque au proche… Comment ça marche et comment les déjouer.</span>
+              <span className="mt-auto inline-flex items-center gap-1 pt-3 font-bold text-blue">Explorer <ArrowRight aria-hidden="true" className="size-4 transition group-hover:translate-x-1" /></span>
+            </Link>
+            <Link href="/reflexes" className="group flex flex-col gap-3 rounded-[1.75rem] bg-mist p-7 text-night transition hover:-translate-y-1">
+              <ListChecks aria-hidden="true" className="size-9 text-pink-ink" />
+              <span className="font-display text-2xl font-bold">Les 8 réflexes</span>
+              <span className="text-muted-light">La fiche à imprimer et à coller près du téléphone de tes parents.</span>
+              <span className="mt-auto inline-flex items-center gap-1 pt-3 font-bold text-night underline decoration-pink-ink decoration-2 underline-offset-4">Voir la fiche <ArrowRight aria-hidden="true" className="size-4 transition group-hover:translate-x-1" /></span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ---------- Victime ---------- */}
       <section id="victime" className="scroll-mt-20 bg-pink text-night">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
@@ -237,7 +265,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <span className="text-muted-dark">{t("victim.tSmsd")}</span>
             </li>
           </ul>
-          {t.has("victim.todo") && <p className="mt-6 font-semibold">{t("victim.todo")}</p>}
+          <Link href="/urgence" className="mt-8 inline-flex min-h-14 items-center gap-2 rounded-full bg-night px-7 text-lg font-semibold text-white transition hover:-translate-y-0.5">
+            Ouvrir le mode urgence <ArrowRight aria-hidden="true" className="size-5" />
+          </Link>
         </div>
       </section>
     </>
