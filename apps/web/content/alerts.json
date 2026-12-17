@@ -1,1 +1,154 @@
-{ "updated": null, "items": [], "seen": [] }
+{
+ "updated": "2026-12-17T13:04:42.728Z",
+ "items": [
+  {
+   "id": "a2d2eea9f520",
+   "date": "2026-12-09",
+   "source": {
+    "name": "DGCCRF",
+    "url": "https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/injonctions-et-sanctions/lourdes-condamnations-pour-fraude-aux-assurances-affinitaires-prison-ferme-20-000-eur-damende-et",
+    "title": "Lourdes condamnations pour fraude aux assurances affinitaires : prison ferme, 20 000 € d’amende et 3 millions d'€ confisqués"
+   },
+   "category": "arnaque-au-proche",
+   "title_fr": "Fraude aux assurances affinitaires avec prélèvements mensuels",
+   "title_en": "Fraudulent insurance affinity with monthly withdrawals",
+   "summary_fr": "Des personnes ont été condamnées pour avoir créé des contrats d’assurance faux et prélèvé 3,99 € mensuellement sur des comptes bancaires. Les victimes ont été trompées par des libellés comme « ASSUR » ou « ASSURTEL ».",
+   "summary_en": "People were convicted for creating fake insurance contracts and withdrawing 3.99 € monthly from bank accounts. Victims were tricked by labels like « ASSUR » or « ASSURTEL ».",
+   "signs_fr": [
+    "Des prélèvements mensuels de 3,99 € sans contrat réel.",
+    "Des libellés trompeurs comme « ASSUR », « ASSURTEL », ou « ASSURANCE TEL PORT ».",
+    "Des prélèvements récurrents sans contrepartie ni service réel.",
+    "Des sociétés suspectes qui ne sont pas des assureurs."
+   ],
+   "signs_en": [
+    "Monthly withdrawals of 3.99 € without a real contract.",
+    "Deceptive labels like « ASSUR », « ASSURTEL », or « ASSURANCE TEL PORT ».",
+    "Recurrent withdrawals without any real service or compensation.",
+    "Suspect companies that are not actual insurers."
+   ],
+   "todo_fr": [
+    "Ne jamais payer un prélèvement sans avoir reçu un contrat réel.",
+    "Appeler sa banque pour vérifier la légitimité du prélèvement.",
+    "Signaler l’arnaque au 33700 ou sur internet-signalement.gouv.fr.",
+    "Ne pas cliquer sur des liens suspects ou répondre à des messages douteux."
+   ],
+   "todo_en": [
+    "Never pay a withdrawal without having received a real contract.",
+    "Call your bank to check the legitimacy of the withdrawal.",
+    "Report the fraud to 33700 or on internet-signalement.gouv.fr.",
+    "Do not click on suspicious links or respond to doubtful messages."
+   ]
+  },
+  {
+   "id": "1692bff0f68f",
+   "date": "2026-11-09",
+   "source": {
+    "name": "Cybermalveillance.gouv.fr",
+    "url": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/7-conseils-pour-eviter-les-cyberescroqueries",
+    "title": "Black Friday et fêtes de fin d’année 2026 : 7 conseils pour éviter les cyber-arnaques"
+   },
+   "category": "arnaque-au-proche",
+   "title_fr": "Faux sites et hameçonnage sur Black Friday",
+   "title_en": "Fake sites and phishing during Black Friday",
+   "summary_fr": "Pendant les soldes, les cybercriminels utilisent des offres trop bonnes et des hameçonnages pour voler vos données. Soyez vigilant.",
+   "summary_en": "During sales, cybercriminals use fake offers and phishing to steal your data. Stay alert.",
+   "signs_fr": [
+    "Un site qui ressemble à un vrai mais avec une adresse différente",
+    "Un message qui vous demande de cliquer ou de donner vos codes",
+    "Un prix trop bon ou une offre trop bonne",
+    "Un appel à l’urgence ou un compte à rebours"
+   ],
+   "signs_en": [
+    "A site that looks real but has a different address",
+    "A message asking you to click or give your codes",
+    "An offer that is too good to be true",
+    "An urgent call or countdown"
+   ],
+   "todo_fr": [
+    "Ne cliquez pas sur les liens suspects",
+    "Vérifiez l’adresse du site avant de payer",
+    "Appelez le service client du vendeur",
+    "Signalez l’arnaque au 33700 ou sur internet-signalement.gouv.fr"
+   ],
+   "todo_en": [
+    "Don’t click on suspicious links",
+    "Check the website address before paying",
+    "Call the seller’s customer service",
+    "Report the scam to 33700 or on internet-signalement.gouv.fr"
+   ]
+  },
+  {
+   "id": "dd96f36af65d",
+   "date": "2026-10-27",
+   "source": {
+    "name": "Cybermalveillance.gouv.fr",
+    "url": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/vigilance-faux-vote-whatsapp",
+    "title": "Hameçonnage aux faux votes pour des concours sur WhatsApp"
+   },
+   "category": "arnaque-au-proche",
+   "title_fr": "Faux votes sur WhatsApp pour pirater un compte",
+   "title_en": "Fake votes on WhatsApp to hack an account",
+   "summary_fr": "Un message WhatsApp faux incite à voter pour un concours. C’est une arnaque pour pirater votre compte.",
+   "summary_en": "A fake WhatsApp message asks you to vote for a contest. It's a scam to hack your account.",
+   "signs_fr": [
+    "Message WhatsApp d’un contact qui vous invite à voter pour un concours",
+    "Lien vers une page de vote fausse",
+    "Demande de code ou de mot de passe pour valider le vote",
+    "Message qui vous demande de saisir un code dans les paramètres de votre compte"
+   ],
+   "signs_en": [
+    "WhatsApp message from a contact asking you to vote for a contest",
+    "Link to a fake voting page",
+    "Request for a code or password to validate the vote",
+    "Message asking you to enter a code in your account settings"
+   ],
+   "todo_fr": [
+    "Ne pas cliquer sur le lien du message",
+    "Vérifier les appareils connectés à votre compte WhatsApp",
+    "Signaler l’arnaque au 33700 ou sur internet-signalement.gouv.fr",
+    "Ne jamais partager un code ou mot de passe avec un tiers"
+   ],
+   "todo_en": [
+    "Do not click on the link in the message",
+    "Check the devices connected to your WhatsApp account",
+    "Report the scam to 33700 or on internet-signalement.gouv.fr",
+    "Never share a code or password with a third party"
+   ]
+  }
+ ],
+ "seen": [
+  "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/lettres-d-information",
+  "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/alertecyber-failles-securite-php",
+  "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/alerte-cyber-failles-de-securite-critiques-dans-php-202610",
+  "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/alertecyber-faille-securite-critique-spip",
+  "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/alertecyber-faille-de-securite-critique-dans-spip-202608",
+  "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/alertecyber-microsoftsharepoint-0726",
+  "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/alertecyber-failles-de-securite-critiques-dans-sharepoint-202607",
+  "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/alertecyber-wordpress",
+  "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/alertecyber-failles-de-securite-critiques-dans-wordpress-202607",
+  "https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/injonctions-et-sanctions/amende-de-1-360-000-eur-prononcee-lencontre-de-la-societe-spie-citynetworks-numero-de-siret",
+  "https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/injonctions-et-sanctions/amende-de-1-680-000-eur-prononcee-lencontre-de-la-societe-saur-numero-de-siret-33937998405975",
+  "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/champagne-connaitre-le-langage-des-etiquettes",
+  "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/presentation-et-etiquetage-en-lineaires-des-vins-et-spiritueux",
+  "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/etiquetage-des-vins-savoir-lire-les-etiquettes",
+  "https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/injonctions-et-sanctions/la-dgccrf-sanctionne-la-societe-chain-events-pour-manquement-aux-regles-encadrant-la-publicite",
+  "https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/injonctions-et-sanctions/transaction-penale-de-5-000-eur-pour-carrefour-andelnans-90",
+  "https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/injonctions-et-sanctions/amende-de-225-000-eur-prononcee-lencontre-de-la-societe-spie-nucleaire-numero-de-siret",
+  "https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/injonctions-et-sanctions/amende-de-270-000-eur-prononcee-lencontre-de-la-societe-compagnie-ibm-france-numero-de-siret",
+  "https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/injonctions-et-sanctions/amende-de-191-000-eur-prononcee-lencontre-de-la-societe-ralph-lauren-france-sas-numero-de-siret",
+  "https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/injonctions-et-sanctions/amende-de-210-000-eur-prononcee-lencontre-de-la-societe-cs-group-france-numero-de-siret",
+  "https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/injonctions-et-sanctions/amende-de-180-000-eur-prononcee-lencontre-de-la-societe-sas-timac-agro-numero-de-siret",
+  "https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/injonctions-et-sanctions/amende-de-285-000-eur-prononcee-lencontre-de-la-societe-etex-building-france-performance-numero",
+  "https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/injonctions-et-sanctions/amende-de-100-000-eur-prononcee-lencontre-de-la-societe-schneider-electric-energy-france-numero",
+  "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/cp-etude-2026-cybersecurite-collectivites",
+  "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/17cyber-mairies-oise",
+  "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/7-conseils-pour-eviter-les-cyberescroqueries",
+  "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/vigilance-faux-vote-whatsapp",
+  "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/chirurgien-dentiste-soins-dentaires-comment-choisir-son-praticien-avec-soin",
+  "https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/les-enquetes-et-les-controles/dispositifs-medicaux-vendus-en-ligne-de-nombreuses-non-conformites",
+  "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/pratiques-de-soins-non-conventionnelles-soyez-attentif-aux-informations-fournies",
+  "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/denominations-commerciales-des-produits-de-la-peche-et-de-laquaculture",
+  "https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/injonctions-et-sanctions/lourdes-condamnations-pour-fraude-aux-assurances-affinitaires-prison-ferme-20-000-eur-damende-et",
+  "https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/injonctions-et-sanctions/agence-immobiliere-action-90-belfort-transaction-penale-de-4-000-eur-pour-defaut-dinformation"
+ ]
+}

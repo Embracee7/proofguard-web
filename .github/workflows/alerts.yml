@@ -1,5 +1,6 @@
 name: Alertes du moment
-# Chaque jour : lit les flux officiels, fait rédiger les nouvelles fiches par Claude, versionne content/alerts.json.
+# Chaque jour : lit les flux officiels, fait rédiger les nouvelles fiches par un modèle Ollama gratuit
+# (ou par Claude si le secret ANTHROPIC_API_KEY existe), versionne content/alerts.json.
 # Le push sur main redéploie le site (Vercel), ce qui rafraîchit aussi la liste anti-hameçonnage.
 on:
   schedule:
@@ -14,6 +15,9 @@ concurrency: alerts
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OLLAMA_MODEL: qwen3:4b
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -22,6 +26,17 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Modèle en cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama/models
+          key: ollama-${{ env.OLLAMA_MODEL }}
+      - name: Démarrer Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > /tmp/ollama.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:11434/api/version && break; sleep 1; done
+          ollama pull "$OLLAMA_MODEL"
       - name: Mettre à jour les alertes
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

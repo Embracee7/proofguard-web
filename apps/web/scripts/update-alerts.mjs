@@ -2,7 +2,11 @@
  * Alertes du moment : lit les flux officiels, garde ce qui concerne les arnaques visant le grand public,
  * et demande à Claude des fiches courtes en langage simple (FR + EN), fondées uniquement sur la source.
  * Écrit content/alerts.json (versionné). Lancé chaque jour par .github/workflows/alerts.yml.
- *   ANTHROPIC_API_KEY=… node scripts/update-alerts.mjs
+ *
+ * Deux moteurs possibles :
+ *  - Ollama (gratuit, par défaut) : OLLAMA_HOST (http://127.0.0.1:11434), OLLAMA_MODEL (qwen3:4b)
+ *      node scripts/update-alerts.mjs
+ *  - Claude, si ANTHROPIC_API_KEY est défini (meilleure qualité, payant)
  */
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -113,36 +117,76 @@ const system = `Tu rédiges les « Alertes du moment » de ProofGuard, un site g
 Pour chaque publication officielle fournie :
 - relevant = true seulement si elle décrit une arnaque, une fraude ou une campagne d'hameçonnage qui vise des particuliers et contre laquelle on peut donner des réflexes concrets. Les sanctions contre des entreprises, les études, les lettres d'information et les sujets sans arnaque sont relevant = false (remplis quand même les autres champs, brièvement).
 - N'utilise que les faits présents dans la source. N'invente ni chiffre, ni marque, ni numéro, ni date. Si la source est vague, reste général.
-- Français : tutoiement, phrases courtes, mots simples. Titre de 8 mots maximum qui dit ce qu'il faut craindre (ex. « Faux SMS de l'Assurance maladie sur la carte Vitale »). Résumé de 2 phrases maximum.
+- Français : tutoiement obligatoire (« ton compte », « ne clique pas », jamais « vous »), phrases courtes, mots simples. Titre de 8 mots maximum qui dit ce qu'il faut craindre (ex. « Faux SMS de l'Assurance maladie sur la carte Vitale »). Résumé de 2 phrases maximum.
 - signs : 2 à 4 indices pour reconnaître l'arnaque. todo : 2 à 4 gestes concrets (ne pas cliquer, appeler sa banque, signaler au 33700 ou sur internet-signalement.gouv.fr, etc.) cohérents avec la source.
 - Anglais : traduction fidèle et naturelle des mêmes contenus.
 - source_url : recopie exactement l'URL donnée.`;
 
-const client = new Anthropic();
-const response = await client.beta.messages.parse({
-  model: "claude-opus-5-5",
-  max_tokens: 16000,
-  betas: ["server-side-fallback-2026-07-01"],
-  fallbacks: "default",
-  output_config: { effort: "medium", format: betaZodOutputFormat(Output) },
-  system,
-  messages: [
-    {
-      role: "user",
-      content: candidates
-        .map((c, i) => `### Publication ${i + 1}\nSource : ${c.source}\nURL : ${c.url}\nDate : ${c.date.toISOString().slice(0, 10)}\nTitre : ${c.title}\nRésumé : ${c.summary}\nTexte de la page :\n${c.text || "(indisponible)"}`)
-        .join("\n\n"),
-    },
-  ],
-});
-if (response.stop_reason === "refusal" || !response.parsed_output) {
-  console.error("Réponse inexploitable :", response.stop_reason);
+const userText = (c, max) =>
+  `URL : ${c.url}\nSource : ${c.source}\nDate : ${c.date.toISOString().slice(0, 10)}\nTitre : ${c.title}\nRésumé : ${c.summary}\nTexte de la page :\n${(c.text || "(indisponible)").slice(0, max)}`;
+
+async function withClaude() {
+  const client = new Anthropic();
+  const response = await client.beta.messages.parse({
+    model: "claude-opus-5-5",
+    max_tokens: 16000,
+    betas: ["server-side-fallback-2026-07-01"],
+    fallbacks: "default",
+    output_config: { effort: "medium", format: betaZodOutputFormat(Output) },
+    system,
+    messages: [{ role: "user", content: candidates.map((c, i) => `### Publication ${i + 1}\n${userText(c, 7000)}`).join("\n\n") }],
+  });
+  if (response.stop_reason === "refusal" || !response.parsed_output) throw new Error(`réponse inexploitable (${response.stop_reason})`);
+  return response.parsed_output.alerts;
+}
+
+// Petit modèle local : une publication à la fois, sortie contrainte par le schéma JSON.
+async function withOllama() {
+  const host = (process.env.OLLAMA_HOST ?? "http://127.0.0.1:11434").replace(/\/$/, "");
+  const model = process.env.OLLAMA_MODEL ?? "qwen3:4b";
+  const schema = z.toJSONSchema(Alert);
+  const out = [];
+  for (const c of candidates) {
+    try {
+      const res = await fetch(`${host}/api/chat`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          model,
+          stream: false,
+          think: false,
+          format: schema,
+          options: { temperature: 0.2, num_ctx: 8192 },
+          messages: [
+            { role: "system", content: system + "\nRéponds uniquement avec l'objet JSON demandé, pour cette seule publication." },
+            { role: "user", content: userText(c, 4500) },
+          ],
+        }),
+        signal: AbortSignal.timeout(20 * 60_000),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status} ${await res.text()}`);
+      const parsed = Alert.safeParse(JSON.parse((await res.json()).message.content));
+      if (!parsed.success) throw new Error("JSON hors schéma");
+      out.push({ ...parsed.data, source_url: c.url });
+      console.log(`✓ ${c.title.slice(0, 70)} → ${parsed.data.relevant ? "alerte" : "écartée"}`);
+    } catch (e) {
+      console.warn(`✗ ${c.title.slice(0, 70)} : ${e.message}`);
+    }
+  }
+  return out;
+}
+
+let generated;
+try {
+  generated = process.env.ANTHROPIC_API_KEY ? await withClaude() : await withOllama();
+} catch (e) {
+  console.error("Génération impossible :", e.message);
   process.exit(1);
 }
 
 const byUrl = new Map(candidates.map((c) => [c.url, c]));
 const fresh = [];
-for (const a of response.parsed_output.alerts) {
+for (const a of generated) {
   const c = byUrl.get(a.source_url);
   if (!c) continue;
   seen.add(c.url);
@@ -155,7 +199,6 @@ for (const a of response.parsed_output.alerts) {
     ...fields,
   });
 }
-for (const c of candidates) seen.add(c.url);
 
 const items = [...fresh, ...previous.items].sort((x, y) => y.date.localeCompare(x.date)).slice(0, KEEP);
 writeFileSync(OUT, JSON.stringify({ updated: new Date().toISOString(), items, seen: [...seen].slice(-500) }, null, 1) + "\n");

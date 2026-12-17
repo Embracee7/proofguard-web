@@ -28,7 +28,7 @@ const T = {
     source: "Source",
     empty: "Aucune alerte pour l'instant. Reviens bientôt, ou vérifie un message suspect dès maintenant.",
     check: "Vérifier un message",
-    method: "Ces fiches sont rédigées automatiquement par une IA (Claude, d'Anthropic) à partir des publications de Cybermalveillance.gouv.fr et de la DGCCRF, sans rien y ajouter. La source fait foi : lis-la en cas de doute.",
+    method: "Ces fiches sont rédigées automatiquement par une IA à partir des publications de Cybermalveillance.gouv.fr et de la DGCCRF, sans rien y ajouter. La source fait foi : lis-la en cas de doute.",
   },
   en: {
     title: "Current scam alerts",
@@ -40,7 +40,7 @@ const T = {
     source: "Source",
     empty: "No alerts yet. Come back soon, or check a suspicious message right now.",
     check: "Check a message",
-    method: "These cards are written automatically by an AI (Claude, by Anthropic) from Cybermalveillance.gouv.fr and DGCCRF publications, adding nothing. The source is authoritative: read it if in doubt.",
+    method: "These cards are written automatically by an AI from Cybermalveillance.gouv.fr and DGCCRF publications, adding nothing. The source is authoritative: read it if in doubt.",
   },
 };
 
