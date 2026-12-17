@@ -16,3 +16,4 @@ packages/detector/eval/reports/
 packages/rules/dist/
 apps/web/public/ocr/
 packages/detector/eval/reports/screens/
+*.traineddata
