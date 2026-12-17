@@ -2045,6 +2045,49 @@
     "\\byou can (safely )?ignore this (message|email)\\b",
     "\\bin the (app|[a-z+-]+ app)\\b"
    ]
+  },
+  {
+   "id": "mail.fr.1",
+   "family": "mail_warning",
+   "langs": [
+    "fr"
+   ],
+   "weight": 25,
+   "patterns": [
+    "\\bce (message|mail|e-mail) (semble|peut etre|est peut-etre|pourrait etre) (dangereux|frauduleux|suspect)\\b",
+    "\\bpourquoi ce message (est-il|se trouve-t-il) dans (le dossier )?(spam|courrier indesirable)\\b",
+    "\\b(des )?messages similaires ont (deja )?ete utilises pour (voler|derober|l'hameconnage)\\b",
+    "\\b(signale|marque|classe) comme (spam|courrier indesirable|indesirable|hameconnage)\\b",
+    "\\b(ce message|l'expediteur) (n'a pas ete authentifie|n'a pas pu etre verifie)\\b",
+    "\\bsoyez prudent avec ce message\\b"
+   ]
+  },
+  {
+   "id": "mail.en.1",
+   "family": "mail_warning",
+   "langs": [
+    "en"
+   ],
+   "weight": 25,
+   "patterns": [
+    "\\bthis (message|email) (seems|looks|might be|may be|could be) (dangerous|suspicious|fraudulent)\\b",
+    "\\bwhy is this message in (spam|junk)\\b",
+    "\\bsimilar messages (were|have been) used to steal\\b",
+    "\\b(marked|reported|flagged) as (spam|junk|phishing)\\b",
+    "\\bbe careful with this message\\b"
+   ]
+  },
+  {
+   "id": "mail.fr.2",
+   "family": "mail_warning",
+   "langs": [
+    "fr",
+    "en"
+   ],
+   "weight": 8,
+   "patterns": [
+    "(?<![a-z])(spam|courrier indesirable|junk|external|externe)(?![a-z])[^.\\n]{0,30}\\b(x|×)\\b"
+   ]
   }
  ],
  "combos": [

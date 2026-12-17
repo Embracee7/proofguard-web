@@ -1,22 +1,22 @@
 {
   "set": "holdout",
-  "date": "2026-12-17T12:29:44.817Z",
+  "date": "2026-12-17T12:34:25.008Z",
   "rulesVersion": "1.0.0",
   "counts": {
     "scam": 80,
     "legit": 80
   },
   "threshold": 35,
-  "recall": 0.925,
-  "precision": 0.9736842105263158,
+  "recall": 0.9375,
+  "precision": 0.974025974025974,
   "falsePositiveRate": 0.025,
   "scamTypeAccuracy": 0.75,
-  "maxAnalysisMs": 59.49,
+  "maxAnalysisMs": 61.2,
   "confusion": {
     "scam": {
-      "scam": 54,
-      "caution": 20,
-      "check": 4,
+      "scam": 59,
+      "caution": 16,
+      "check": 3,
       "none": 2
     },
     "legit": {
@@ -128,8 +128,8 @@
     },
     "scam:en:organisme-officiel": {
       "n": 2,
-      "hit": 1,
-      "rate": 0.5
+      "hit": 2,
+      "rate": 1
     },
     "scam:en:qr-code": {
       "n": 1,

@@ -916,5 +916,22 @@
    "fr": "",
    "en": ""
   }
+ },
+ {
+  "id": "mail_warning",
+  "kind": "text",
+  "cap": 30,
+  "title": {
+   "fr": "Ta messagerie a déjà signalé ce mail",
+   "en": "Your mail app already flagged this email"
+  },
+  "explanation": {
+   "fr": "La capture montre un avertissement de ta messagerie (spam, message dangereux ou expéditeur externe). Ces filtres se trompent rarement dans ce sens.",
+   "en": "The screenshot shows a warning from your mail app (spam, dangerous message or external sender). These filters are rarely wrong this way."
+  },
+  "advice": {
+   "fr": "Supprime le mail sans cliquer ni répondre, et ne télécharge aucune pièce jointe.",
+   "en": "Delete the email without clicking or replying, and don't download any attachment."
+  }
  }
 ]

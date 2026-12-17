@@ -1,22 +1,22 @@
 {
   "set": "dev",
-  "date": "2026-12-17T12:29:46.135Z",
+  "date": "2026-12-17T12:34:24.460Z",
   "rulesVersion": "1.0.0",
   "counts": {
     "scam": 500,
     "legit": 480
   },
   "threshold": 35,
-  "recall": 0.972,
+  "recall": 0.974,
   "precision": 1,
   "falsePositiveRate": 0,
   "scamTypeAccuracy": 0.724,
-  "maxAnalysisMs": 61.13,
+  "maxAnalysisMs": 61.34,
   "confusion": {
     "scam": {
-      "scam": 406,
-      "caution": 80,
-      "check": 14
+      "scam": 463,
+      "caution": 24,
+      "check": 13
     },
     "legit": {
       "none": 455,
@@ -121,8 +121,8 @@
     },
     "scam:en:mauvais-numero": {
       "n": 9,
-      "hit": 4,
-      "rate": 0.444
+      "hit": 5,
+      "rate": 0.556
     },
     "scam:en:organisme-officiel": {
       "n": 19,

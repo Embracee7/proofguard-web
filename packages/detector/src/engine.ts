@@ -168,7 +168,7 @@ export class Detector {
     // 3 ter. Couche statistique : renforce (ou modère) les règles, sans pouvoir conclure seule.
     if (kind === "text" && this.bundle.model && f.folded.length >= 40) {
       const p = predict(this.bundle.model, f.folded);
-      const w = p >= 0.95 ? 22 : p >= 0.85 ? 16 : p >= 0.7 ? 10 : p <= 0.05 ? -8 : 0;
+      const w = p >= 0.95 ? 25 : p >= 0.85 ? 20 : p >= 0.7 ? 15 : p <= 0.05 ? -8 : 0;
       if (w > 0) hits.push({ family: "ml_similarity", weight: w, spans: [], ruleId: "ml.similarity", ctx: { p: p.toFixed(2) } });
       else if (w < 0) hits.push({ family: "ml_legit", weight: w, spans: [], ruleId: "ml.legit" });
     }
