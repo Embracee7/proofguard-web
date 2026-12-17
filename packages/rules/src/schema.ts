@@ -64,6 +64,8 @@ export const RulesBundleSchema = z.object({
   freeMail: z.array(z.string()),
   confusables: z.record(z.string(), z.string()),
   skeletonPairs: z.array(z.tuple([z.string(), z.string()])),
+  /** Couche statistique (régression logistique sur traits hachés), entraînée par detector/eval/train.ts. */
+  model: z.object({ dim: z.number().int().positive(), bias: z.number(), weights: z.record(z.string(), z.number()) }).optional(),
   phone: z.object({
     telemarketingPrefixesFR: z.array(z.string()),
     premiumPrefixesFR: z.array(z.string()),
@@ -79,7 +81,7 @@ export type Brand = z.infer<typeof BrandSchema>;
 export type RulesBundle = z.infer<typeof RulesBundleSchema>;
 
 /** Familles virtuelles utilisables dans les combinaisons et les types d'arnaque. */
-export const VIRTUAL_FAMILIES = ["@link", "@url-suspicious"] as const;
+export const VIRTUAL_FAMILIES = ["@link", "@url-suspicious", "@brand"] as const;
 
 /**
  * Garde-fou anti-ReDoS : refuse les quantificateurs imbriqués du type (a+)+ ou (a*)*.

@@ -5,7 +5,7 @@
   "type": "module",
   "license": "Apache-2.0",
   "description": "Moteur de détection d'arnaques ProofGuard : pur TypeScript, sans DOM ni réseau.",
-  "exports": { ".": "./src/index.ts" },
+  "exports": { ".": "./src/index.ts", "./ocr": "./src/ocr.ts" },
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

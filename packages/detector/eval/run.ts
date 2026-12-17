@@ -47,7 +47,7 @@ if (set === "holdout" && show) {
 }
 
 const only = args.includes("--file") ? args[args.indexOf("--file") + 1] : null;
-const items = load(set === "holdout" ? ["holdout"] : ["scam", "legit"]).filter((i) => !only || i.id.startsWith(only));
+const items = load(set === "holdout" ? ["holdout"] : set === "wild" ? ["wild"] : ["scam", "legit"]).filter((i) => !only || i.id.startsWith(only));
 const detector = getDefaultDetector();
 const levels = ["none", "check", "caution", "scam"] as const;
 const confusion: Record<string, Record<string, number>> = { scam: {}, legit: {} };

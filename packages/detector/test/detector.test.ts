@@ -134,3 +134,33 @@ describe("numéros et entités", () => {
     expect(text.slice(h.start, h.end).toLowerCase()).toContain("bloqu");
   });
 });
+
+import { repairOcrText } from "../src/ocr";
+
+describe("captures d'écran (OCR)", () => {
+  it("recolle une adresse coupée et retire l'interface", () => {
+    const t = repairOcrText("14:32 lll 4G\nSMS/MMS\nAujourd'hui 14:31\nMettez à jour vos informations: espace-sante-\nmaj.com\nSMS/MMS");
+    expect(t).toContain("espace-sante-maj.com");
+    expect(t).not.toMatch(/SMS\/MMS|14:31/);
+  });
+  it("rétablit le point et l'arobase perdus", () => {
+    expect(repairOcrText("Confirmez ici : chrono-pay top")).toContain("chrono-pay.top");
+    expect(repairOcrText("De : <noreply @notif-service.com>")).toContain("noreply@notif-service.com");
+    expect(repairOcrText("Le prix est 12 com")).toBe("Le prix est 12 com");
+  });
+});
+
+describe("arnaques sans lien visible (mails en capture)", () => {
+  const d = getDefaultDetector();
+  it.each([
+    "Apple\nVotre identifiant Apple a été verrouillé pour des raisons de sécurité\nUne connexion inhabituelle a été détectée. Pour déverrouiller votre compte, vérifiez votre identité.\nVérifier maintenant",
+    "Netflix\nVotre abonnement est suspendu\nNous n'avons pas pu valider vos informations de facturation, nous suspendrons donc votre abonnement si nous ne recevons pas de réponse dans les 48 heures.\nMETTRE À JOUR LE PAIEMENT",
+    "Bonjour, l'article est toujours disponible ? Je vous paie via Leboncoin livraison, vous recevrez un lien pour encaisser l'argent, il faudra entrer votre carte bancaire",
+  ])("%s", (text) => {
+    expect(d.analyze(text, { locale: "fr" }).score).toBeGreaterThanOrEqual(35);
+  });
+  it("un expéditeur sans rapport avec la marque est signalé", () => {
+    const r = d.analyze("PayPal\nDe : service <noreply@notif-service-client.com>\nYour account has been limited.", { locale: "en" });
+    expect(r.signals.map((s) => s.family)).toContain("email_sender_mismatch");
+  });
+});

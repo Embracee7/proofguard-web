@@ -716,7 +716,7 @@
  {
   "id": "url_official",
   "kind": "url",
-  "cap": -10,
+  "cap": -25,
   "title": {
    "fr": "Lien vers un site officiel",
    "en": "Link to an official site"
@@ -864,6 +864,57 @@
   "advice": {
    "fr": "Ne paie jamais d'avance par virement ou carte prépayée pour un bien que tu n'as pas vu. Passe par une plateforme avec paiement protégé.",
    "en": "Never pay upfront by bank transfer or voucher for something you haven't seen. Use a platform with buyer protection."
+  }
+ },
+ {
+  "id": "email_sender_mismatch",
+  "kind": "email",
+  "cap": 30,
+  "title": {
+   "fr": "Expéditeur qui ne correspond pas à {brand}",
+   "en": "Sender doesn't match {brand}"
+  },
+  "explanation": {
+   "fr": "Le message se présente comme venant de {brand}, mais l'adresse de l'expéditeur ({domain}) n'appartient pas à {brand}.",
+   "en": "The message claims to come from {brand}, but the sender's address ({domain}) doesn't belong to {brand}."
+  },
+  "advice": {
+   "fr": "Ignore ce mail. Pour vérifier, va sur ton espace {brand} en tapant toi-même l'adresse.",
+   "en": "Ignore this email. To check, go to your {brand} account by typing the address yourself."
+  }
+ },
+ {
+  "id": "ml_similarity",
+  "kind": "text",
+  "cap": 25,
+  "title": {
+   "fr": "Ressemble à des arnaques connues",
+   "en": "Looks like known scams"
+  },
+  "explanation": {
+   "fr": "La façon dont ce message est écrit (mots, tournures, enchaînement) ressemble fortement aux arnaques de notre base.",
+   "en": "The way this message is written (words, phrasing, structure) closely matches the scams in our database."
+  },
+  "advice": {
+   "fr": "Ne réagis pas tout de suite : vérifie auprès de l'organisme par un moyen que tu connais déjà.",
+   "en": "Don't act right away: check with the organisation through a channel you already know."
+  }
+ },
+ {
+  "id": "ml_legit",
+  "kind": "text",
+  "cap": -10,
+  "title": {
+   "fr": "",
+   "en": ""
+  },
+  "explanation": {
+   "fr": "",
+   "en": ""
+  },
+  "advice": {
+   "fr": "",
+   "en": ""
   }
  }
 ]

@@ -15,6 +15,8 @@ import type { CountryCode } from "libphonenumber-js/max";
 import { foldText, toOriginalSpan } from "./normalize";
 import { extractAmounts, extractEmails, extractIbans, extractPhones, extractUrls, type PhoneEntity } from "./extract";
 import { UrlAnalyzer, type Hit } from "./url";
+import { parse as parseDomain } from "tldts";
+import { predict } from "./ml";
 
 export interface AnalyzeOptions {
   kind?: InputKind;
@@ -163,6 +165,32 @@ export class Detector {
     // 3. Liens.
     for (const u of urlEntities) hits.push(...this.urls.analyze(u, mentioned));
 
+    // 3 ter. Couche statistique : renforce (ou modère) les règles, sans pouvoir conclure seule.
+    if (kind === "text" && this.bundle.model && f.folded.length >= 40) {
+      const p = predict(this.bundle.model, f.folded);
+      const w = p >= 0.95 ? 22 : p >= 0.85 ? 16 : p >= 0.7 ? 10 : p <= 0.05 ? -8 : 0;
+      if (w > 0) hits.push({ family: "ml_similarity", weight: w, spans: [], ruleId: "ml.similarity", ctx: { p: p.toFixed(2) } });
+      else if (w < 0) hits.push({ family: "ml_legit", weight: w, spans: [], ruleId: "ml.legit" });
+    }
+
+    // 3 bis. Expéditeur de mail qui ne correspond pas à la marque citée (fréquent sur les captures de mails).
+    if (kind === "text" && mentioned.length) {
+      for (const e of emails) {
+        const host = e.value.split("@")[1] ?? "";
+        const reg = parseDomain(host).domain ?? host;
+        if (!reg || this.urls.officialBrand(host)) continue;
+        const claimed = mentioned.find((b) => b.kind !== "platform" || !["gmail.com", "outlook.com", "hotmail.com", "yahoo.com"].includes(reg)) ?? mentioned[0]!;
+        hits.push({
+          family: "email_sender_mismatch",
+          weight: 25,
+          spans: [{ start: e.start, end: e.end }],
+          ruleId: "email.sender_mismatch",
+          ctx: { brand: claimed.name, domain: reg, official: claimed.domains[0] ?? "" },
+        });
+        break;
+      }
+    }
+
     // 4. Petite somme.
     const small = amounts.find((a) => {
       const v = Number(a.meta?.amount);
@@ -188,6 +216,8 @@ export class Detector {
     }
     const present = new Set([...totals].filter(([, v]) => v > 0).map(([k]) => k));
     if (urlEntities.length) present.add("@link");
+    // Une marque citée n'est un indice que si aucun lien officiel cohérent ne la confirme.
+    if (mentioned.length && !(totals.get("url_official") ?? 0)) present.add("@brand");
     if ([...present].some((p) => p.startsWith("url_") && p !== "url_present")) present.add("@url-suspicious");
 
     let score = [...totals.values()].reduce((a, b) => a + b, 0);

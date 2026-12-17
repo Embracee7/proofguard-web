@@ -1,4 +1,6 @@
 /** Lecture locale des fichiers déposés : QR code, capture d'écran (OCR), mail .eml. Rien n'est envoyé. */
+import { repairOcrText } from "@proofguard/detector/ocr";
+import { prepareForOcr } from "./ocrPrep";
 
 export type Imported = { text: string; source: "qr" | "ocr" | "eml"; notes: string[] };
 
@@ -14,7 +16,7 @@ async function toImageData(file: Blob) {
 }
 
 export async function readImage(file: Blob, onProgress?: (p: number) => void): Promise<Imported> {
-  const { data, canvas } = await toImageData(file);
+  const { data } = await toImageData(file);
   const jsQR = (await import("jsqr")).default;
   const qr = jsQR(data.data, data.width, data.height);
   if (qr?.data) return { text: qr.data, source: "qr", notes: ["QR code lu sur ton appareil. Voici l'adresse ou le texte qu'il contient."] };
@@ -27,8 +29,10 @@ export async function readImage(file: Blob, onProgress?: (p: number) => void): P
     logger: (m) => m.status === "recognizing text" && onProgress?.(m.progress),
   });
   try {
-    const { data: r } = await worker.recognize(canvas);
-    const text = r.text.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+    const bmp = await createImageBitmap(file);
+    const { data: r } = await worker.recognize(prepareForOcr(bmp));
+    bmp.close();
+    const text = repairOcrText(r.text);
     return { text, source: "ocr", notes: ["Texte lu sur la capture par ton appareil. Vérifie qu'il n'y a pas d'erreur de lecture."] };
   } finally {
     await worker.terminate();

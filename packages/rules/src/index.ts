@@ -5,6 +5,7 @@ import brandsFile from "../data/v1/brands.json";
 import lists from "../data/v1/lists.json";
 import confusables from "../data/v1/confusables.json";
 import phone from "../data/v1/phone.json";
+import model from "../data/v1/model.json";
 import type { RulesBundle } from "./schema";
 
 export * from "./schema";
@@ -27,6 +28,7 @@ export function loadBundledRules(): RulesBundle {
     freeMail: lists.freeMail.domains,
     confusables: confusables.map as Record<string, string>,
     skeletonPairs: confusables.skeleton.pairs as [string, string][],
+    model: model as RulesBundle["model"],
     phone: {
       telemarketingPrefixesFR: phone.telemarketingPrefixesFR.prefixes,
       premiumPrefixesFR: phone.premiumPrefixesFR.prefixes,

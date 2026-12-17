@@ -78,7 +78,7 @@ export class UrlAnalyzer {
     if (official) {
       // Rassurant seulement si le message parle bien de cette marque (un lien wa.me dans une fausse offre d'emploi ne l'est pas).
       const coherent = official === "gov" ? mentionedBrands.some((b) => b.kind === "gov") : mentionedBrands.includes(official);
-      if (!url.hasAt && coherent) add("url_official", -10, "url.official", { brand: official === "gov" ? domain : official.name });
+      if (!url.hasAt && coherent) add("url_official", -20, "url.official", { brand: official === "gov" ? domain : official.name });
       return hits;
     }
 

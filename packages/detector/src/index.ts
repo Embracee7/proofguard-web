@@ -3,6 +3,7 @@ import { Detector } from "./engine";
 
 export { Detector, type AnalyzeOptions } from "./engine";
 export { foldText } from "./normalize";
+export { repairOcrText } from "./ocr";
 export { editDistance } from "./url";
 
 let shared: Detector | null = null;

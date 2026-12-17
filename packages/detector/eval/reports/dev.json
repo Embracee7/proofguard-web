@@ -1,40 +1,38 @@
 {
   "set": "dev",
-  "date": "2026-12-16T10:55:54.892Z",
+  "date": "2026-12-17T12:29:46.135Z",
   "rulesVersion": "1.0.0",
   "counts": {
     "scam": 500,
     "legit": 480
   },
   "threshold": 35,
-  "recall": 0.928,
-  "precision": 0.9957081545064378,
-  "falsePositiveRate": 0.004166666666666667,
-  "scamTypeAccuracy": 0.716,
-  "maxAnalysisMs": 65.53,
+  "recall": 0.972,
+  "precision": 1,
+  "falsePositiveRate": 0,
+  "scamTypeAccuracy": 0.724,
+  "maxAnalysisMs": 61.13,
   "confusion": {
     "scam": {
-      "scam": 224,
-      "caution": 240,
-      "check": 21,
-      "none": 15
+      "scam": 406,
+      "caution": 80,
+      "check": 14
     },
     "legit": {
-      "none": 429,
-      "check": 49,
-      "caution": 2
+      "none": 455,
+      "check": 25
     }
   },
   "groups": {
     "legit:en": {
       "n": 220,
-      "hit": 1,
-      "rate": 0.005
+      "hit": 0,
+      "rate": 0
     },
     "legit:fr": {
       "n": 260,
-      "hit": 1,
-      "rate": 0.004
+      "hit": 0,
+      "rate": 0
     },
     "scam:en:amende-peage": {
       "n": 13,
@@ -58,8 +56,8 @@
     },
     "scam:en:colis": {
       "n": 20,
-      "hit": 19,
-      "rate": 0.95
+      "hit": 20,
+      "rate": 1
     },
     "scam:en:compte-bloque": {
       "n": 14,
@@ -68,13 +66,13 @@
     },
     "scam:en:faux-acheteur-vendeur": {
       "n": 10,
-      "hit": 9,
-      "rate": 0.9
+      "hit": 10,
+      "rate": 1
     },
     "scam:en:faux-conseiller-bancaire": {
       "n": 14,
-      "hit": 13,
-      "rate": 0.929
+      "hit": 14,
+      "rate": 1
     },
     "scam:en:faux-gain-remboursement": {
       "n": 9,
@@ -88,8 +86,8 @@
     },
     "scam:en:faux-huissier": {
       "n": 7,
-      "hit": 5,
-      "rate": 0.714
+      "hit": 7,
+      "rate": 1
     },
     "scam:en:faux-livreur-code": {
       "n": 7,
@@ -103,8 +101,8 @@
     },
     "scam:en:faux-recrutement": {
       "n": 12,
-      "hit": 11,
-      "rate": 0.917
+      "hit": 12,
+      "rate": 1
     },
     "scam:en:faux-rib": {
       "n": 7,
@@ -113,8 +111,8 @@
     },
     "scam:en:faux-site-vente": {
       "n": 9,
-      "hit": 8,
-      "rate": 0.889
+      "hit": 9,
+      "rate": 1
     },
     "scam:en:faux-support-technique": {
       "n": 9,
@@ -123,8 +121,8 @@
     },
     "scam:en:mauvais-numero": {
       "n": 9,
-      "hit": 0,
-      "rate": 0
+      "hit": 4,
+      "rate": 0.444
     },
     "scam:en:organisme-officiel": {
       "n": 19,
@@ -178,18 +176,18 @@
     },
     "scam:fr:faux-acheteur-vendeur": {
       "n": 12,
-      "hit": 10,
-      "rate": 0.833
+      "hit": 11,
+      "rate": 0.917
     },
     "scam:fr:faux-conseiller-bancaire": {
       "n": 20,
-      "hit": 19,
-      "rate": 0.95
+      "hit": 20,
+      "rate": 1
     },
     "scam:fr:faux-gain-remboursement": {
       "n": 14,
-      "hit": 13,
-      "rate": 0.929
+      "hit": 14,
+      "rate": 1
     },
     "scam:fr:faux-heritage": {
       "n": 8,
@@ -213,8 +211,8 @@
     },
     "scam:fr:faux-recrutement": {
       "n": 11,
-      "hit": 9,
-      "rate": 0.818
+      "hit": 11,
+      "rate": 1
     },
     "scam:fr:faux-rib": {
       "n": 8,
@@ -223,8 +221,8 @@
     },
     "scam:fr:faux-site-vente": {
       "n": 13,
-      "hit": 12,
-      "rate": 0.923
+      "hit": 13,
+      "rate": 1
     },
     "scam:fr:faux-support-technique": {
       "n": 11,
@@ -233,8 +231,8 @@
     },
     "scam:fr:mauvais-numero": {
       "n": 10,
-      "hit": 0,
-      "rate": 0
+      "hit": 3,
+      "rate": 0.3
     },
     "scam:fr:organisme-officiel": {
       "n": 23,
@@ -243,13 +241,13 @@
     },
     "scam:fr:qr-code": {
       "n": 8,
-      "hit": 6,
-      "rate": 0.75
+      "hit": 7,
+      "rate": 0.875
     },
     "scam:fr:renovation-energetique": {
       "n": 10,
-      "hit": 9,
-      "rate": 0.9
+      "hit": 10,
+      "rate": 1
     },
     "scam:fr:sextorsion": {
       "n": 8,
