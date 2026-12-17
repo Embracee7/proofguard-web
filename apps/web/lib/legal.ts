@@ -12,6 +12,8 @@ export const PRIVACY: Record<Locale, LegalSection[]> = {
       title: "Ce que nous ne collectons pas",
       body: [
         "Les messages, liens et numéros que tu vérifies sont analysés dans ton navigateur. Ils ne sont pas envoyés à nos serveurs.",
+        "Pour repérer les sites d'hameçonnage connus, ton navigateur télécharge une liste publique (empreintes de sites signalés) et fait la comparaison lui-même : les liens que tu vérifies ne quittent pas ton appareil.",
+        "Seule exception, facultative : le bouton « Vérifier les liens auprès de Google et abuse.ch ». Si tu cliques dessus, les adresses des liens du message (et rien d'autre) passent par notre serveur vers Google Safe Browsing et URLhaus (abuse.ch). Nous ne les enregistrons pas ; Google et abuse.ch appliquent leurs propres règles de confidentialité.",
         "Pas de compte, pas de publicité, pas de traceur, pas de cookie.",
         "Mesure d'audience anonyme et sans cookie (Vercel Web Analytics) : pages vues, pays, type d'appareil et navigateur, en statistiques globales. Elle ne reçoit jamais le contenu de ce que tu vérifies et ne permet pas de te suivre d'un site à l'autre.",
       ],
@@ -42,6 +44,8 @@ export const PRIVACY: Record<Locale, LegalSection[]> = {
       title: "What we don't collect",
       body: [
         "The messages, links and numbers you check are analysed in your browser. They are not sent to our servers.",
+        "To spot known phishing sites, your browser downloads a public list (fingerprints of reported sites) and compares locally: the links you check never leave your device.",
+        "The only exception, optional: the \"Check the links with Google and abuse.ch\" button. If you click it, the addresses of the message's links (and nothing else) go through our server to Google Safe Browsing and URLhaus (abuse.ch). We don't store them; Google and abuse.ch apply their own privacy rules.",
         "No account, no advertising, no trackers, no cookies.",
         "Anonymous, cookieless audience measurement (Vercel Web Analytics): page views, country, device type and browser, as aggregate statistics. It never receives what you check and cannot follow you across sites.",
       ],

@@ -1,0 +1,19 @@
+name: Liste anti-hameçonnage
+# Toutes les 6 h : redéploie le site via un Deploy Hook Vercel ; le build retélécharge les listes de sites d'hameçonnage.
+on:
+  schedule:
+    - cron: "40 */6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  redeploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Déclencher le déploiement
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "Secret VERCEL_DEPLOY_HOOK absent : rien à faire."; exit 0; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Déploiement demandé."

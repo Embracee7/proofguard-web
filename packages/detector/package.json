@@ -5,11 +5,12 @@
   "type": "module",
   "license": "Apache-2.0",
   "description": "Moteur de détection d'arnaques ProofGuard : pur TypeScript, sans DOM ni réseau.",
-  "exports": { ".": "./src/index.ts", "./ocr": "./src/ocr.ts" },
+  "exports": { ".": "./src/index.ts", "./ocr": "./src/ocr.ts", "./threats": "./src/threats.ts" },
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "eval": "tsx eval/run.ts"
+    "eval": "tsx eval/run.ts",
+    "blocklist": "tsx scripts/update-blocklist.ts"
   },
   "dependencies": {
     "@proofguard/rules": "workspace:*",

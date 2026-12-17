@@ -933,5 +933,22 @@
    "fr": "Supprime le mail sans cliquer ni répondre, et ne télécharge aucune pièce jointe.",
    "en": "Delete the email without clicking or replying, and don't download any attachment."
   }
+ },
+ {
+  "id": "url_known_phish",
+  "kind": "url",
+  "cap": 60,
+  "title": {
+   "fr": "Site d'hameçonnage déjà signalé",
+   "en": "Phishing site already reported"
+  },
+  "explanation": {
+   "fr": "L'adresse {domain} figure dans les listes publiques de sites d'hameçonnage actifs[ (mises à jour le {updated})].",
+   "en": "The address {domain} is on public lists of active phishing sites[ (updated {updated})]."
+  },
+  "advice": {
+   "fr": "N'ouvre pas ce lien. Si tu y as déjà saisi des informations, change ton mot de passe et appelle ta banque.",
+   "en": "Don't open this link. If you already entered details there, change your password and call your bank."
+  }
  }
 ]

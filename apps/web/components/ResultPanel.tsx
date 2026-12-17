@@ -9,6 +9,7 @@ import { annotate, toneOf } from "@/lib/annotate";
 import { Link } from "@/i18n/navigation";
 import { Dial } from "./Dial";
 import { HighlightedText } from "./HighlightedText";
+import { DeepCheck } from "./DeepCheck";
 
 const LEVELS: Level[] = ["none", "check", "caution", "scam"];
 const LEVEL_STYLE = {
@@ -182,6 +183,8 @@ export function ResultPanel({ text, result, showText = true }: { text: string; r
           </div>
         )}
       </div>
+
+      <DeepCheck result={result} />
 
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" onClick={result.level === "none" ? share : askRelative} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-pink-ink px-5 font-semibold text-white transition hover:brightness-110">

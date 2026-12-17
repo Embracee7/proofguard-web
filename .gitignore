@@ -17,3 +17,4 @@ packages/rules/dist/
 apps/web/public/ocr/
 packages/detector/eval/reports/screens/
 *.traineddata
+apps/web/public/threats/

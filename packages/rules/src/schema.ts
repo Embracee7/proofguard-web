@@ -7,7 +7,7 @@ export const FamilySchema = z.object({
   id: z.string().regex(/^[a-z_]+$/),
   kind: z.enum(["text", "url", "phone", "email"]),
   /** Plafond de la famille (comptée une fois). Négatif pour les familles qui baissent le score. */
-  cap: z.number().int().min(-50).max(50),
+  cap: z.number().int().min(-50).max(60),
   title: Localized,
   explanation: Localized,
   advice: Localized,

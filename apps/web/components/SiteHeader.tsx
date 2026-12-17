@@ -19,7 +19,8 @@ export async function SiteHeader() {
         </Link>
         <nav aria-label="Principal" className="flex items-center gap-1 sm:gap-2">
           <Link href="/arnaques" className={`${item} hidden md:inline`}>{t("scams")}</Link>
-          <Link href="/jeu" className={`${item} hidden md:inline`}>{t("game")}</Link>
+          <Link href="/alertes" className={`${item} hidden md:inline`}>{t("alerts")}</Link>
+          <Link href="/jeu" className={`${item} hidden lg:inline`}>{t("game")}</Link>
           <Link href="/reflexes" className={`${item} hidden lg:inline`}>{t("reflexes")}</Link>
           <Link href="/urgence" className={`${item} hidden md:inline !text-pink`}>{t("emergency")}</Link>
           <LocaleSwitch />
@@ -32,6 +33,7 @@ export async function SiteHeader() {
             <div className="absolute right-0 top-12 grid w-64 gap-1 rounded-2xl border border-line bg-panel p-2 shadow-2xl">
               <Link href="/verifier" className={item}>{t("check")}</Link>
               <Link href="/arnaques" className={item}>{t("scams")}</Link>
+              <Link href="/alertes" className={item}>{t("alerts")}</Link>
               <Link href="/jeu" className={item}>{t("game")}</Link>
               <Link href="/reflexes" className={item}>{t("reflexes")}</Link>
               <Link href="/verifier/lien" className={item}>{t("link")}</Link>

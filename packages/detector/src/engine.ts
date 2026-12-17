@@ -17,6 +17,7 @@ import { extractAmounts, extractEmails, extractIbans, extractPhones, extractUrls
 import { UrlAnalyzer, type Hit } from "./url";
 import { parse as parseDomain } from "tldts";
 import { predict } from "./ml";
+import { normalizeHost } from "./threats";
 
 export interface AnalyzeOptions {
   kind?: InputKind;
@@ -104,6 +105,15 @@ export class Detector {
     this.urls = new UrlAnalyzer(bundle);
   }
 
+  private threatChecker: ((host: string) => boolean) | null = null;
+  private threatUpdated = "";
+
+  /** Branche la liste locale de sites d'hameçonnage connus (voir threats.ts). */
+  setThreatChecker(check: ((host: string) => boolean) | null, updated = ""): void {
+    this.threatChecker = check;
+    this.threatUpdated = updated;
+  }
+
   get version(): string {
     return this.bundle.version;
   }
@@ -171,7 +181,18 @@ export class Detector {
     const amounts = kind === "text" ? extractAmounts(input) : [];
 
     // 3. Liens.
-    for (const u of urlEntities) hits.push(...this.urls.analyze(u, mentioned));
+    for (const u of urlEntities) {
+      hits.push(...this.urls.analyze(u, mentioned));
+      if (this.threatChecker && !this.urls.officialBrand(u.host) && this.threatChecker(normalizeHost(u.host))) {
+        hits.push({
+          family: "url_known_phish",
+          weight: 60,
+          spans: [{ start: u.start, end: u.end }],
+          ruleId: "url.known_phish",
+          ctx: { domain: defang(u.host), updated: this.threatUpdated },
+        });
+      }
+    }
 
     // 3 ter. Couche statistique : renforce (ou modère) les règles, sans pouvoir conclure seule.
     if (kind === "text" && this.bundle.model && f.folded.length >= 40) {

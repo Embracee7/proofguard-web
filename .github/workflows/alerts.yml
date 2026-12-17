@@ -1,0 +1,36 @@
+name: Alertes du moment
+# Chaque jour : lit les flux officiels, fait rédiger les nouvelles fiches par Claude, versionne content/alerts.json.
+# Le push sur main redéploie le site (Vercel), ce qui rafraîchit aussi la liste anti-hameçonnage.
+on:
+  schedule:
+    - cron: "15 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: alerts
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Mettre à jour les alertes
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node apps/web/scripts/update-alerts.mjs
+      - name: Versionner si changement
+        run: |
+          if git diff --quiet -- apps/web/content/alerts.json; then echo "Rien de nouveau"; exit 0; fi
+          git config user.name "proofguard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/web/content/alerts.json
+          git commit -m "Alertes du moment : mise à jour automatique"
+          git push

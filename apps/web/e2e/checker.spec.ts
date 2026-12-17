@@ -67,7 +67,7 @@ test("lien sosie", async ({ page }) => {
   await expect(page.getByText(/Domaine sosie|Marque dans une adresse/).first()).toBeVisible();
 });
 
-for (const path of ["/", "/verifier", "/verifier/lien", "/verifier/numero", "/en", "/en/check", "/a-propos", "/confidentialite", "/arnaques", "/arnaques/colis", "/urgence", "/jeu", "/reflexes", "/kit"]) {
+for (const path of ["/", "/verifier", "/verifier/lien", "/verifier/numero", "/en", "/en/check", "/a-propos", "/confidentialite", "/arnaques", "/arnaques/colis", "/urgence", "/jeu", "/reflexes", "/alertes", "/en/alerts", "/kit"]) {
   test(`accessibilité axe : ${path}`, async ({ page }) => {
     await page.goto(path);
     if (path.includes("verifier") || path.includes("check")) {

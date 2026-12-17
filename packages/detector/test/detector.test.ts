@@ -164,3 +164,20 @@ describe("arnaques sans lien visible (mails en capture)", () => {
     expect(r.signals.map((s) => s.family)).toContain("email_sender_mismatch");
   });
 });
+
+import { buildThreatList, makeThreatChecker } from "../src/threats";
+
+describe("liste locale de sites d'hameçonnage", () => {
+  it("reconnaît un site listé, ignore les autres et les sites officiels", () => {
+    const check = makeThreatChecker(buildThreatList(["ameli-remboursement-carte.com", "www.chrono-pay.top", "laposte.fr"]));
+    expect(check("chrono-pay.top")).toBe(true);
+    expect(check("lemonde.fr")).toBe(false);
+    const d = getDefaultDetector();
+    d.setThreatChecker(check, "17/12/2026");
+    const r = d.analyze("Voici le lien https://ameli-remboursement-carte.com/x", { locale: "fr" });
+    expect(r.signals.map((s) => s.family)).toContain("url_known_phish");
+    const ok = d.analyze("Suivi sur https://www.laposte.fr/outils", { locale: "fr" });
+    expect(ok.signals.map((s) => s.family)).not.toContain("url_known_phish");
+    d.setThreatChecker(null);
+  });
+});
