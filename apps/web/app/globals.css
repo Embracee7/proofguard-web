@@ -263,3 +263,10 @@
   body { background: #fff !important; color: #000 !important; }
   body header, body footer { display: none !important; }
 }
+
+/* Widget intégrable : ni en-tête ni pied de page. */
+body:has(.pg-widget) > header, body:has(.pg-widget) > footer, body:has(.pg-widget) header, body:has(.pg-widget) footer { display: none; }
+@media print {
+  .pg-poster { width: 100%; height: 277mm; aspect-ratio: auto; padding: 12mm; }
+  @page { size: A4; margin: 10mm; }
+}

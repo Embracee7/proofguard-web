@@ -21,6 +21,8 @@ export async function SiteFooter() {
           </p>
         </div>
         <ul className="space-y-2.5">
+          <li><Link className="hover:text-white" href="/kit">Kit de prévention</Link></li>
+          <li><Link className="hover:text-white" href="/arnaques">Fiches arnaques</Link></li>
           <li><Link className="hover:text-white" href="/a-propos">{t("about")}</Link></li>
           <li><Link className="hover:text-white" href="/confidentialite">{t("privacy")}</Link></li>
           <li><Link className="hover:text-white" href="/mentions-legales">{t("legal")}</Link></li>

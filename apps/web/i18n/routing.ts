@@ -22,6 +22,8 @@ export const routing = defineRouting({
     "/urgence": { fr: "/urgence", en: "/emergency" },
     "/jeu": { fr: "/jeu", en: "/game" },
     "/reflexes": { fr: "/reflexes", en: "/reflexes" },
+    "/kit": "/kit",
+    "/widget": "/widget",
   },
 });
 

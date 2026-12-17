@@ -1,0 +1,8 @@
+From: "Service Client Amazon" <securite@amaz0n-alerte.com>
+Reply-To: recup@gmail.com
+To: toi@example.com
+Subject: Votre compte sera suspendu
+Authentication-Results: mx.example.com; spf=fail smtp.mailfrom=amaz0n-alerte.com; dkim=none; dmarc=fail
+Content-Type: text/plain; charset=utf-8
+
+Cher client, votre compte sera suspendu sous 24h. Confirmez vos informations bancaires ici : http://amaz0n-alerte.com/login

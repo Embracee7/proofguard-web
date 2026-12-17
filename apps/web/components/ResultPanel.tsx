@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { getScam } from "@/lib/scams";
+import { makeShareCard } from "@/lib/shareCard";
 import { AlertTriangle, CheckCircle2, Info, Share2, ShieldAlert, ArrowRight } from "lucide-react";
 import type { AnalysisResult, Level } from "@proofguard/shared";
 import { annotate, toneOf } from "@/lib/annotate";
@@ -34,6 +35,18 @@ export function ResultPanel({ text, result, showText = true }: { text: string; r
     const id = requestAnimationFrame(() => setScore(result.score));
     return () => cancelAnimationFrame(id);
   }, [result.score]);
+
+  async function askRelative() {
+    const blob = await makeShareCard(result, levelLabel);
+    const file = new File([blob], "proofguard-avis.png", { type: "image/png" });
+    if (navigator.canShare?.({ files: [file] })) {
+      try { await navigator.share({ files: [file], text: "Tu en penses quoi ? Analyse ProofGuard" }); } catch { /* annulé */ }
+    } else {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+  }
 
   async function share() {
     // On partage le verdict et le lien du site, jamais le contenu du message.
@@ -171,7 +184,7 @@ export function ResultPanel({ text, result, showText = true }: { text: string; r
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <button type="button" onClick={share} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-pink-ink px-5 font-semibold text-white transition hover:brightness-110">
+        <button type="button" onClick={result.level === "none" ? share : askRelative} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-pink-ink px-5 font-semibold text-white transition hover:brightness-110">
           <Share2 aria-hidden="true" className="size-5" />
           {copied ? t("copied") : t("share")}
         </button>

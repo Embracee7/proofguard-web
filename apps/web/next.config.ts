@@ -7,7 +7,7 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 // sur des pages statiques ; à remplacer par des empreintes (SRI) en phase 9.
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
@@ -36,7 +36,9 @@ const config: NextConfig = {
   transpilePackages: ["@proofguard/detector", "@proofguard/rules", "@proofguard/shared"],
   async headers() {
     return [
-      { source: "/:path*", headers: securityHeaders },
+      // Le widget est fait pour être intégré dans d'autres sites : seule page autorisée en iframe.
+      { source: "/((?!widget|en/widget).*)", headers: securityHeaders },
+      { source: "/:w(widget|en/widget)", headers: [...securityHeaders.filter((h) => h.key !== "X-Frame-Options" && h.key !== "Content-Security-Policy"), { key: "Content-Security-Policy", value: csp.replace("frame-ancestors 'none'", "frame-ancestors *") }] },
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Service-Worker-Allowed", value: "/" }] },
     ];
   },

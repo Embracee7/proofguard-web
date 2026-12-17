@@ -13,12 +13,12 @@ export function LogoMark({ size = 32, className = "" }: { size?: number; classNa
   );
 }
 
-export function Logo() {
+export function Logo({ onLight = false }: { onLight?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2.5 font-display text-xl font-bold tracking-tight text-white">
+    <span className={`inline-flex items-center gap-2.5 font-display text-xl font-bold tracking-tight ${onLight ? "text-night" : "text-white"}`}>
       <LogoMark />
       <span>
-        Proof<span className="text-pink">Guard</span>
+        Proof<span className={onLight ? "text-pink-ink" : "text-pink"}>Guard</span>
       </span>
     </span>
   );
