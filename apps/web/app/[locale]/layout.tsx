@@ -8,6 +8,7 @@ import { inter, mono, spaceGrotesk } from "../fonts";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SwRegister } from "@/components/SwRegister";
+import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL } from "@/lib/site";
 import "../globals.css";
 
@@ -45,6 +46,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           </main>
           <SiteFooter />
           <SwRegister />
+          <Analytics />
         </NextIntlClientProvider>
       </body>
     </html>

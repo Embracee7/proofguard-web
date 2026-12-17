@@ -12,7 +12,8 @@ export const PRIVACY: Record<Locale, LegalSection[]> = {
       title: "Ce que nous ne collectons pas",
       body: [
         "Les messages, liens et numéros que tu vérifies sont analysés dans ton navigateur. Ils ne sont pas envoyés à nos serveurs.",
-        "Pas de compte, pas de publicité, pas de traceur, pas de cookie publicitaire ou de mesure d'audience.",
+        "Pas de compte, pas de publicité, pas de traceur, pas de cookie.",
+        "Mesure d'audience anonyme et sans cookie (Vercel Web Analytics) : pages vues, pays, type d'appareil et navigateur, en statistiques globales. Elle ne reçoit jamais le contenu de ce que tu vérifies et ne permet pas de te suivre d'un site à l'autre.",
       ],
     },
     {
@@ -41,7 +42,8 @@ export const PRIVACY: Record<Locale, LegalSection[]> = {
       title: "What we don't collect",
       body: [
         "The messages, links and numbers you check are analysed in your browser. They are not sent to our servers.",
-        "No account, no advertising, no trackers, no advertising or analytics cookies.",
+        "No account, no advertising, no trackers, no cookies.",
+        "Anonymous, cookieless audience measurement (Vercel Web Analytics): page views, country, device type and browser, as aggregate statistics. It never receives what you check and cannot follow you across sites.",
       ],
     },
     {

@@ -1,6 +1,6 @@
 {
   "set": "holdout",
-  "date": "2026-12-17T12:34:25.008Z",
+  "date": "2026-12-17T12:43:38.381Z",
   "rulesVersion": "1.0.0",
   "counts": {
     "scam": 80,
@@ -11,7 +11,7 @@
   "precision": 0.974025974025974,
   "falsePositiveRate": 0.025,
   "scamTypeAccuracy": 0.75,
-  "maxAnalysisMs": 61.2,
+  "maxAnalysisMs": 58.81,
   "confusion": {
     "scam": {
       "scam": 59,

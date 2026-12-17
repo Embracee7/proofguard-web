@@ -144,18 +144,26 @@ export class Detector {
     // 2. Entités.
     const brandEntities: Entity[] = [];
     const mentioned: Brand[] = [];
+    const emails = kind === "phone" ? [] : extractEmails(input);
+    const urlEntities = kind === "phone" ? [] : extractUrls(input, emails);
+    // Une marque lue dans une adresse (« …@gmail.com », « ameli-securite.org ») n'est pas une marque citée par le message.
+    const inAddress = (sp: Span) => [...emails, ...urlEntities].some((e) => sp.start < e.end && sp.end > e.start);
     if (kind === "text") {
       for (const { brand, re } of this.brandRes) {
         re.lastIndex = 0;
-        const m = re.exec(f.folded);
-        if (!m) continue;
-        const span = toOriginalSpan(f, m.index, m.index + m[0].length, input);
+        let span: Span | null = null;
+        for (const m of f.folded.matchAll(re)) {
+          const sp = toOriginalSpan(f, m.index, m.index + m[0].length, input);
+          if (!inAddress(sp)) {
+            span = sp;
+            break;
+          }
+        }
+        if (!span) continue;
         mentioned.push(brand);
         brandEntities.push({ kind: "brand", raw: input.slice(span.start, span.end), value: brand.id, display: brand.name, ...span });
       }
     }
-    const emails = kind === "phone" ? [] : extractEmails(input);
-    const urlEntities = kind === "phone" ? [] : extractUrls(input, emails);
     const lang = this.guessLang(f.folded, locale);
     const countries: CountryCode[] = lang === "fr" ? ["FR"] : ["GB", "US"];
     const phones = kind === "url" ? [] : extractPhones(input, kind === "phone" ? ["FR", "GB", "US"] : countries);
